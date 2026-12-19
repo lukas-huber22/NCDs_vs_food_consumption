@@ -1,0 +1,21 @@
+{
+  "_captured_at": "2026-12-19T11:15:00Z",
+  "_captured_run_id": "r_3f1102db14b743a18f522aeff48b9d39",
+  "status": "ok",
+  "exit_code": 1,
+  "log_contains": [
+    "NOTE: The data set CAPSTONE.FOOD_DATA_CATS has 64 observations",
+    "NOTE: The data set CAPSTONE.FOOD_DATA_MERGEABLE has",
+    "NOTE: The data set CAPSTONE.CONSUMPFOODHEALTH has 72 observations and 22 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": [
+      "Multiple lengths were specified for the BY variable Country by input data sets. This may cause unexpected results."
+    ]
+  }
+}

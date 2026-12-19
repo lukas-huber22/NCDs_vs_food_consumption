@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_food_categories",
+  "source_file": "Food_Data_Categorize.sas",
+  "source_blob_sha": "2f144fec3d70d065119952f1154c887c39c16645",
+  "source_commit": "1344da2fd230b0525d3787b6f6fe46a5c490443b",
+  "notes": "Food_Data_Categorize.sas run end to end: keyword categorisation of foods into cat 1-32, per-category medians, sector labels, health outcomes + population merge and per-capita rates. Import-macro outputs and the two CSV INFILEs replaced by inline sample data (64 of the repo's food files, 6 countries); %let caps path set to the working directory."
+}

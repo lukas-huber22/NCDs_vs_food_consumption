@@ -1,0 +1,7 @@
+{
+  "bundle": "t005_regression_diabetes",
+  "source_file": "Exploratory Data Analysis.sas",
+  "source_blob_sha": "9e1380e674502ffbcdd477bf851d2effefafdc0d",
+  "source_commit": "1344da2fd230b0525d3787b6f6fe46a5c490443b",
+  "notes": "Steps 3 to 7 of the EDA for the diabetes outcome only: one-way GLM, simple REG, GLMSELECT stepwise with SELECT=BIC, and all-possible-subsets REG. Stand-in: generated consumpfoodhealth table."
+}

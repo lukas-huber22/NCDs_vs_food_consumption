@@ -1,0 +1,23 @@
+                                Rank of Spearman Correlations and Hoeffding Correlations                               1
+                                                                                 11:14 Saturday, December 19, 2026
+
+                                               Spearman rank    Hoeffding rank
+                 Obs    Variable                of variables     of variables     Spearman Correlation
+
+                  1     cat_swoe                     1                 6                 0.35975
+                  2     Carbohydrate_Median          2                 5                 0.17334
+                  3     Protein_Median               3                 4                -0.16924
+                  4     Calories_Median              4                 2                -0.09286
+                  5     Fat_Median                   5                 3                -0.05382
+                  6     percapita_all                6                 1                -0.04460
+
+
+                 Obs    Spearman p-value    Hoeffding Correlation    Hoeffding p-value
+
+                  1          0.01203                0.00063               0.33831
+                  2          0.23870               -0.01155               0.99349
+                  3          0.25016               -0.01417               1.00000
+                  4          0.53016               -0.01861               1.00000
+                  5          0.71636               -0.01680               1.00000
+                  6          0.76343               -0.01898               1.00000
+

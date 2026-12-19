@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_swoe_spearman_hoeffding",
+  "source_file": "Predictive Modeling.sas",
+  "source_blob_sha": "5c54777b33dc8a57f1de0ddf02763b32549885d5",
+  "source_commit": "1344da2fd230b0525d3787b6f6fe46a5c490443b",
+  "notes": "Steps Three and Four: smoothed weight-of-evidence for the cat levels written out with FILE/%INCLUDE, then Spearman and Hoeffding ranking of the candidate predictors (the PROC SQL HAVING and SGPLOT REFINE lines that follow are not in this bundle). Stand-in: a generated consumpfoodhealth table with the repo column names and a mod-based train split in place of the SURVEYSELECT split; brswoe path set to ./diab_brswoe.sas."
+}

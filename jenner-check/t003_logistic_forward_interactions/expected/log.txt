@@ -1,0 +1,184 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* Stand-in input for this bundle: the repo's consumpfoodhealth table is built
+4             from CSV folders outside the repo (see Food_Data_Categorize.sas), so a small
+5             table with the same column names is generated here. */
+6          %let caps=.;
+7          libname capstone "&caps";
+NOTE: Libref CAPSTONE was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_464edf73d34240eabce8c6c1c8564903
+8
+9          data capstone.consumpfoodhealth;
+10         	length Country $20 Sector $60;
+11         	do c=1 to 8;
+12         		do s=1 to 12;
+13         			cat=mod(c*5+s*3, 9) + 1;
+14         			Country=cats('Country', c);
+15         			Sector=cats('Sector', cat);
+16         			Higher=40 + 7*c + 3*s;
+17         			Middle=25 + 5*c + 2*s;
+18         			Low=12 + 3*c + s;
+19         			Lowest=5 + 2*c + s/2;
+20         			All=20 + 4*c + 2*s + mod(c*s, 7);
+21         			population=1000000*(c+2);
+22         			Calories_Median=80 + 22*mod(cat*7, 23);
+23         			Fat_Median=1 + mod(cat*5, 11) + s/10;
+24         			Protein_Median=2 + mod(cat*3, 13) + c/10;
+25         			Carbohydrate_Median=5 + mod(cat*11, 29);
+26         			percapita_all=(All*1000000)/population;
+27         			z=sin(c*12.9898 + s*78.233 + c*s*3.7);
+28         			percapita_diabetes=0.00025 + 0.00012*z + 0.00001*(mod(cat,3)-1);
+29         			percapita_neoplasms=0.0006 + 0.0002*mod(c+s,5);
+30         			percapita_cardio=0.0015 + 0.0004*mod(c*s,5);
+31         			percapita_pulmonary=0.0002 + 0.0001*mod(c+2*s,5);
+32         			output;
+33         		end;
+34         	end;
+35         	drop c s z;
+36         run;
+
+NOTE: The data set CAPSTONE.CONSUMPFOODHEALTH has 96 observations and 18 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+37
+38         /* Stand-in for Step One: the repo's diabetes_bin definition, then every second row is "train" */
+39         data capstone.consumpfoodhealth;
+40         	set capstone.consumpfoodhealth;
+41         	if percapita_diabetes >= 	2.52795E-04 then diabetes_bin = 1;
+42         	else diabetes_bin =0;
+43         run;
+
+NOTE: There were 96 observations read from the data set CAPSTONE.CONSUMPFOODHEALTH.
+NOTE: The data set CAPSTONE.CONSUMPFOODHEALTH has 96 observations and 19 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+44         data capstone.diabetes_train;
+45         	set capstone.consumpfoodhealth;
+46         	if mod(_n_,2)=1;
+47         run;
+
+NOTE: There were 96 observations read from the data set CAPSTONE.CONSUMPFOODHEALTH.
+NOTE: The data set CAPSTONE.DIABETES_TRAIN has 48 observations and 19 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+48
+49         /* Step Three: Computing Smoothed Weight of Evidence */
+50
+51         %global rho1;
+52         proc sql noprint;
+53         	select mean(diabetes_bin) into :rho1
+54         	from capstone.diabetes_train;
+55         run;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+56
+57         proc means data=capstone.diabetes_train sum nway noprint;
+58         	class cat;
+59         	var diabetes_bin;
+60         	output out=work.diab_counts sum=events;
+61         run;
+NOTE: There were 48 observations read from the data set CAPSTONE.DIABETES_TRAIN.
+NOTE: The data set WORK.DIAB_COUNTS has 9 observations and 4 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+62
+63         filename brswoe "./diab_brswoe.sas";
+64
+65         data _null_;
+66         	file brswoe;
+67         	set work.diab_counts end=last;
+68         	logit=log((events + &rho1*24)/(_FREQ_ - events + (1-&rho1)*24));
+69         	if _n_=1 then put "select (cat);" ;
+70         	put " when ('" cat +(-1)"') cat_swoe = " logit ";";
+71         	if last then do;
+72         	logit = log(&rho1/(1-&rho1));
+73         	put " otherwise cat_swoe = " logit ";" / "end;";
+74         	end;
+75         run;
+NOTE: Writing to fileref brswoe (/tmp/work/r_464edf73d34240eabce8c6c1c8564903/diab_brswoe.sas)
+
+NOTE: There were 9 observations read from the data set WORK.DIAB_COUNTS.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+76
+77         data work.train_imputed_swoe_diab;
+78         	set capstone.diabetes_train;
+79         	%include brswoe /source2;
+NOTE: %INCLUDE (level 1) file brswoe is file ././diab_brswoe.sas.
+80        +select (cat);
+81        + when ('1') cat_swoe = 0.5108268428 ;
+82        + when ('2') cat_swoe = 0.4754248248 ;
+83        + when ('3') cat_swoe = 0.2006717729 ;
+84        + when ('4') cat_swoe = 0.5108268428 ;
+85        + when ('5') cat_swoe = 0.3364733338 ;
+86        + when ('6') cat_swoe = 0.4754248248 ;
+87        + when ('7') cat_swoe = 0.5108268428 ;
+88        + when ('8') cat_swoe = 0.2006717729 ;
+89        + when ('9') cat_swoe = 0.6190403806 ;
+90        + otherwise cat_swoe = 0.4228582446 ;
+91        +end;
+NOTE: %INCLUDE (level 1) ending.
+92         run;
+NOTE: Character values have been converted to numeric values at the places given by: (Line):(Column).
+      81:8   82:8   83:8   84:8   85:8   86:8   87:8   88:8   89:8
+
+NOTE: There were 48 observations read from the data set CAPSTONE.DIABETES_TRAIN.
+NOTE: The data set WORK.TRAIN_IMPUTED_SWOE_DIAB has 48 observations and 20 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+93
+94         %global screened;
+95         %let screened= percapita_all calories_median fat_median protein_median carbohydrate_median cat_swoe;
+96
+97              /* There are no variables in the top left corner of the graph indicating a nonlinear relationship with the target - a high Hoeffding and low spearman */
+98
+99         /* Step Five: Interaction Detection */
+100
+101        title1 "P-Value for Entry and Retention";
+102
+103        %global sl;
+104        proc sql;
+105        	select 1-probchi(log(sum(diabetes_bin ge 0)),1) into :sl
+106        	from work.train_imputed_swoe_diab;
+107        quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+108
+109        title "Interaction Detection Using Forward Selection";
+110        proc logistic data=work.train_imputed_swoe_diab;
+111        	model diabetes_bin(event='1')= &screened
+112        		percapita_all|calories_median|fat_median|protein_median|carbohydrate_median|cat_swoe @2 /include=28 clodds=pl
+113        			selection=forward slentry=&sl;
+114        run;
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+115

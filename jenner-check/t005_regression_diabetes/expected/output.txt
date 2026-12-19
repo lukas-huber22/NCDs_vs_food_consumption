@@ -1,0 +1,1186 @@
+                                      One-Way ANOVA with Consumption as Predictor                                      1
+                                                                                 11:15 Saturday, December 19, 2026
+
+                                                   The GLM Procedure
+
+                                         Number of Observations Read        96
+                                         Number of Observations Used        96
+
+
+                                      One-Way ANOVA with Consumption as Predictor                                      2
+                                                                                 11:15 Saturday, December 19, 2026
+
+                                                   The GLM Procedure
+                                         Dependent Variable: Diabetes_mellitus                 
+
+                                                        Sum of                                 
+                        Source                 DF      Squares  Mean Square   F Value    Pr > F
+                        ---------------  --------  -----------  -----------  --------  --------
+                        Model                   1  28052992.81  28052992.81     58.12    <.0001
+                        Error                  94  45374098.59    482703.18                    
+                        Corrected Total        95  73427091.41                                 
+
+                                 R-Square  Coeff Var  Root MSE  Diabetes_mellitus Mean
+                                 --------  ---------  --------  ----------------------
+                                 0.382052   39.60416  694.7684                1754.281
+
+                            Source          DF    Type I SS  Mean Square   F Value    Pr > F
+                            --------  --------  -----------  -----------  --------  --------
+                            All              1  28052992.81  28052992.81     58.12    <.0001
+
+                            Source          DF  Type III SS  Mean Square   F Value    Pr > F
+                            --------  --------  -----------  -----------  --------  --------
+                            All              1  28052992.81  28052992.81     58.12    <.0001
+
+                                                            Standard                    
+                                Parameter      Estimate        Error   t Value  Pr > |t|
+                                ---------  ------------  -----------  --------  --------
+                                Intercept  -806.8303966  343.3552363     -2.35    0.0209
+                                All          47.6209022    6.2466633      7.62    <.0001
+
+
+                                    Simple Regression with Consumption as Regressor                                    3
+                                                                                 11:15 Saturday, December 19, 2026
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                                         Dependent Variable: Diabetes_mellitus                                          
+
+                                         Number of Observations Read        96
+                                         Number of Observations Used        96
+
+                                                 Analysis of Variance                       
+
+                                                       Sum of     Mean
+                           Source                 DF   Squares    Square   F Value    Pr > F
+                           ---------------  --------  --------  --------  --------  --------
+                           Model                   1  28052993  28052993     58.12    <.0001
+                           Error                  94  45374099    482703                    
+                           Corrected Total        95  73427091                              
+
+                               Root MSE           694.76843    R-Square            0.3821
+                               Dependent Mean    1754.28125    Adj R-Sq            0.3755
+                               Coeff Var           39.60416
+
+                                                  Parameter Estimates                      
+
+                                                   Parameter   Standard                    
+                             Variable         DF    Estimate      Error   t Value  Pr > |t|
+                             ---------  --------  ----------  ---------  --------  --------
+                             Intercept         1  -806.83040  343.35524     -2.35    0.0209
+                             All               1    47.62090    6.24666      7.62    <.0001
+
+
+                                          BIC STEPWISE Selection with Diabetes   11:15 Saturday, December 19, 2026     4
+
+                                                The GLMSELECT Procedure
+
+
+                                                   Model Information                  
+
+                                 Data Set                   CAPSTONE.CONSUMPFOODHEALTH
+                                 Dependent Variable         Diabetes_mellitus         
+                                 Selection Method           Stepwise                  
+                                 Select Criterion           BIC                       
+                                 Stop Criterion             BIC                       
+                                 Effect Hierarchy Enforced  None                      
+
+                                         Number of Observations Read        96
+                                         Number of Observations Used        96
+
+                                                       Dimensions          
+
+                                             Number of Effects           11
+                                             Number of Parameters        11
+
+                                              Stepwise Selection Summary                                
+
+                   Step  Effect Entered   Effect Removed  Number Effects In  Number Parms In         BIC
+               --------  ---------------  --------------  -----------------  ---------------  ----------
+                      0  Intercept                                        1                1   1302.9877
+                      1  Lowest                                           2                2   1242.5099
+                      2  Higher                                           3                3   1237.4966
+                      3  Calories_Median                                  4                4  1235.2989*
+
+                                              * Optimal Value of Criterion
+
+                               Selection stopped at a local minimum of the BIC criterion.
+
+                                                      Stop Details                            
+
+                          Candidate For  Effect           Candidate BIC            Compare BIC
+                          -------------  ---------------  -------------  --------  -----------
+                          Entry          Middle               1235.2989     >        1235.2989
+                          Removal        Calories_Median      1237.4966     >        1235.2989
+
+                                                     Selected Model                      
+
+                               The selected model is the model at the last step (Step 3).
+                               Effects: Intercept Higher Lowest Calories_Median          
+
+                                                  Analysis of Variance                      
+
+                            Source                 DF  Sum of Squares  Mean Square   F Value
+                            ---------------  --------  --------------  -----------  --------
+                            Model                   3        40073970     13357990     36.85
+                            Error                  92        33353122       362534          
+                            Corrected Total        95        73427091                       
+
+                                               Root MSE         602.10791
+                                               Dependent Mean  1754.28125
+                                               R-Square            0.5458
+                                               Adj R-Sq            0.5310
+                                               AIC             1330.79812
+                                               AICC            1331.46479
+                                               BIC             1235.29893
+                                               SBC             1243.05551
+
+                                                  Parameter Estimates                       
+
+                            Parameter              DF     Estimate  Standard Error   t Value
+                            ---------------  --------  -----------  --------------  --------
+                            Intercept               1  1072.148081      483.348912      2.22
+                            Higher                  1   -41.141722       15.225636     -2.70
+                            Lowest                  1   278.651112       59.409869      4.69
+                            Calories_Median         1    -1.048043        0.492273     -2.13
+
+
+
+                                       All Possible Model Selection for Diabetes                                       5
+                                                                                 11:15 Saturday, December 19, 2026
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                                         Dependent Variable: Diabetes_mellitus                                          
+
+                                         Number of Observations Read        96
+                                         Number of Observations Used        96
+
+                                                                          R-Square Selection Method                                                                          
+
+Model Index  Number in Model  R-Square  Adjusted R-Square      C(p)  Variables in Model                                                                                      
+-----------  ---------------  --------  -----------------  --------  --------------------------------------------------------------------------------------------------------
+          1                1    0.4855             0.4800    7.8867  Lowest                                                                                                  
+          2                1    0.4522             0.4464   14.3442  Low                                                                                                     
+          3                1    0.4225             0.4163   20.1204  Middle                                                                                                  
+          4                1    0.4094             0.4031   22.6622  Higher                                                                                                  
+          5                1    0.3821             0.3755   27.9662  All                                                                                                     
+          6                1    0.2905             0.2830   45.7322  percapita_all                                                                                           
+          7                1    0.0491             0.0389   92.6125  Calories_Median                                                                                         
+          8                1    0.0082            -0.0023  100.5421  Protein_Median                                                                                          
+          9                1    0.0057            -0.0049  101.0376  Carbohydrate_Median                                                                                     
+         10                1    0.0010            -0.0096  101.9425  Fat_Median                                                                                              
+         11                2    0.5234             0.5131    2.5280  Higher Middle                                                                                           
+         12                2    0.5234             0.5131    2.5280  Higher Low                                                                                              
+         13                2    0.5234             0.5131    2.5280  Higher Lowest                                                                                           
+         14                2    0.5234             0.5131    2.5280  Middle Low                                                                                              
+         15                2    0.5234             0.5131    2.5280  Middle Lowest                                                                                           
+         16                2    0.5234             0.5131    2.5280  Low Lowest                                                                                              
+         17                2    0.5215             0.5113    2.8860  All percapita_all                                                                                       
+         18                2    0.5156             0.5052    4.0397  Lowest percapita_all                                                                                    
+         19                2    0.5105             0.4999    5.0359  Low percapita_all                                                                                       
+         20                2    0.5097             0.4992    5.1821  Lowest Calories_Median                                                                                  
+         21                2    0.5064             0.4958    5.8289  Middle percapita_all                                                                                    
+         22                2    0.5047             0.4940    6.1597  Higher percapita_all                                                                                    
+         23                2    0.4958             0.4850    7.8808  Lowest All                                                                                              
+         24                2    0.4871             0.4761    9.5646  Lowest Fat_Median                                                                                       
+         25                2    0.4861             0.4750    9.7764  Lowest Protein_Median                                                                                   
+         26                2    0.4859             0.4748    9.8150  Lowest Carbohydrate_Median                                                                              
+         27                2    0.4780             0.4668   11.3414  Low Calories_Median                                                                                     
+         28                2    0.4650             0.4535   13.8593  Low All                                                                                                 
+         29                2    0.4542             0.4425   15.9540  Low Fat_Median                                                                                          
+         30                2    0.4529             0.4412   16.2040  Low Protein_Median                                                                                      
+         31                2    0.4528             0.4410   16.2399  Low Carbohydrate_Median                                                                                 
+         32                2    0.4496             0.4378   16.8480  Middle Calories_Median                                                                                  
+         33                2    0.4371             0.4250   19.2699  Higher Calories_Median                                                                                  
+         34                2    0.4283             0.4160   20.9923  Middle All                                                                                              
+         35                2    0.4246             0.4122   21.7016  Middle Fat_Median                                                                                       
+         36                2    0.4234             0.4110   21.9463  Middle Protein_Median                                                                                   
+         37                2    0.4232             0.4108   21.9821  Middle Carbohydrate_Median                                                                              
+         38                2    0.4116             0.3989   24.2379  Higher Fat_Median                                                                                       
+         39                2    0.4113             0.3986   24.2943  Higher All                                                                                              
+         40                2    0.4104             0.3977   24.4713  Higher Protein_Median                                                                                   
+         41                2    0.4102             0.3975   24.5076  Higher Carbohydrate_Median                                                                              
+         42                2    0.4042             0.3914   25.6679  All Calories_Median                                                                                     
+         43                2    0.3855             0.3723   29.2875  All Fat_Median                                                                                          
+         44                2    0.3832             0.3699   29.7407  All Protein_Median                                                                                      
+         45                2    0.3821             0.3688   29.9633  All Carbohydrate_Median                                                                                 
+         46                2    0.3084             0.2935   44.2646  Calories_Median percapita_all                                                                           
+         47                2    0.2936             0.2785   47.1288  Fat_Median percapita_all                                                                                
+         48                2    0.2936             0.2785   47.1290  Protein_Median percapita_all                                                                            
+         49                2    0.2916             0.2763   47.5351  Carbohydrate_Median percapita_all                                                                       
+         50                2    0.0499             0.0295   94.4402  Calories_Median Protein_Median                                                                          
+         51                2    0.0496             0.0291   94.5166  Calories_Median Fat_Median                                                                              
+         52                2    0.0491             0.0286   94.6058  Calories_Median Carbohydrate_Median                                                                     
+         53                2    0.0250             0.0040   99.2923  Protein_Median Carbohydrate_Median                                                                      
+         54                2    0.0084            -0.0129  102.5030  Fat_Median Protein_Median                                                                               
+         55                2    0.0070            -0.0144  102.7773  Fat_Median Carbohydrate_Median                                                                          
+         56                3    0.5458             0.5310    0.1835  Higher Middle Calories_Median                                                                           
+         57                3    0.5458             0.5310    0.1835  Higher Low Calories_Median                                                                              
+         58                3    0.5458             0.5310    0.1835  Higher Lowest Calories_Median                                                                           
+         59                3    0.5458             0.5310    0.1835  Middle Low Calories_Median                                                                              
+         60                3    0.5458             0.5310    0.1835  Middle Lowest Calories_Median                                                                           
+         61                3    0.5458             0.5310    0.1835  Low Lowest Calories_Median                                                                              
+         62                3    0.5399             0.5249    1.3126  Higher Middle All                                                                                       
+         63                3    0.5399             0.5249    1.3126  Higher Low All                                                                                          
+         64                3    0.5399             0.5249    1.3126  Higher Lowest All                                                                                       
+         65                3    0.5399             0.5249    1.3126  Middle Low All                                                                                          
+         66                3    0.5399             0.5249    1.3126  Middle Lowest All                                                                                       
+         67                3    0.5399             0.5249    1.3126  Low Lowest All                                                                                          
+         68                3    0.5333             0.5181    2.5974  Lowest Calories_Median percapita_all                                                                    
+         69                3    0.5312             0.5159    3.0190  All Calories_Median percapita_all                                                                       
+         70                3    0.5269             0.5114    3.8553  Low Calories_Median percapita_all                                                                       
+         71                3    0.5248             0.5094    4.2449  Higher All percapita_all                                                                                
+         72                3    0.5239             0.5084    4.4262  Higher Middle Protein_Median                                                                            
+         73                3    0.5239             0.5084    4.4262  Higher Low Protein_Median                                                                               
+         74                3    0.5239             0.5084    4.4262  Higher Lowest Protein_Median                                                                            
+         75                3    0.5239             0.5084    4.4262  Middle Low Protein_Median                                                                               
+         76                3    0.5239             0.5084    4.4262  Middle Lowest Protein_Median                                                                            
+         77                3    0.5239             0.5084    4.4262  Low Lowest Protein_Median                                                                               
+         78                3    0.5239             0.5083    4.4372  Higher Middle Fat_Median                                                                                
+         79                3    0.5239             0.5083    4.4372  Higher Low Fat_Median                                                                                   
+         80                3    0.5239             0.5083    4.4372  Higher Lowest Fat_Median                                                                                
+         81                3    0.5239             0.5083    4.4372  Middle Low Fat_Median                                                                                   
+         82                3    0.5239             0.5083    4.4372  Middle Lowest Fat_Median                                                                                
+         83                3    0.5239             0.5083    4.4372  Low Lowest Fat_Median                                                                                   
+         84                3    0.5238             0.5083    4.4509  Middle All percapita_all                                                                                
+         85                3    0.5236             0.5081    4.4870  Higher Middle Carbohydrate_Median                                                                       
+         86                3    0.5236             0.5081    4.4870  Higher Low Carbohydrate_Median                                                                          
+         87                3    0.5236             0.5081    4.4870  Higher Lowest Carbohydrate_Median                                                                       
+         88                3    0.5236             0.5081    4.4870  Middle Low Carbohydrate_Median                                                                          
+         89                3    0.5236             0.5081    4.4870  Middle Lowest Carbohydrate_Median                                                                       
+         90                3    0.5236             0.5081    4.4870  Low Lowest Carbohydrate_Median                                                                          
+         91                3    0.5234             0.5078    4.5277  Higher Middle percapita_all                                                                             
+         92                3    0.5234             0.5078    4.5277  Higher Low percapita_all                                                                                
+         93                3    0.5234             0.5078    4.5277  Higher Lowest percapita_all                                                                             
+         94                3    0.5234             0.5078    4.5277  Middle Low percapita_all                                                                                
+         95                3    0.5234             0.5078    4.5277  Middle Lowest percapita_all                                                                             
+         96                3    0.5234             0.5078    4.5277  Low Lowest percapita_all                                                                                
+         97                3    0.5234             0.5078    4.5280  Higher Middle Low                                                                                       
+         98                3    0.5234             0.5078    4.5280  Higher Middle Lowest                                                                                    
+         99                3    0.5234             0.5078    4.5280  Higher Low Lowest                                                                                       
+        100                3    0.5234             0.5078    4.5280  Middle Low Lowest                                                                                       
+        101                3    0.5231             0.5075    4.5927  Lowest All Calories_Median                                                                              
+        102                3    0.5221             0.5066    4.7684  All Fat_Median percapita_all                                                                            
+        103                3    0.5220             0.5064    4.8066  Low All percapita_all                                                                                   
+        104                3    0.5219             0.5063    4.8120  Middle Calories_Median percapita_all                                                                    
+        105                3    0.5219             0.5063    4.8143  All Protein_Median percapita_all                                                                        
+        106                3    0.5218             0.5062    4.8281  Lowest All percapita_all                                                                                
+        107                3    0.5218             0.5062    4.8450  All Carbohydrate_Median percapita_all                                                                   
+        108                3    0.5199             0.5043    5.2032  Higher Calories_Median percapita_all                                                                    
+        109                3    0.5161             0.5003    5.9487  Lowest Protein_Median percapita_all                                                                     
+        110                3    0.5160             0.5002    5.9702  Lowest Fat_Median percapita_all                                                                         
+        111                3    0.5157             0.4999    6.0124  Lowest Carbohydrate_Median percapita_all                                                                
+        112                3    0.5118             0.4959    6.7734  Lowest Calories_Median Fat_Median                                                                       
+        113                3    0.5109             0.4950    6.9443  Low Protein_Median percapita_all                                                                        
+        114                3    0.5108             0.4948    6.9791  Low Fat_Median percapita_all                                                                            
+        115                3    0.5106             0.4947    7.0028  Lowest Calories_Median Carbohydrate_Median                                                              
+        116                3    0.5106             0.4946    7.0111  Low Carbohydrate_Median percapita_all                                                                   
+        117                3    0.5101             0.4941    7.1086  Lowest Calories_Median Protein_Median                                                                   
+        118                3    0.5069             0.4908    7.7359  Middle Protein_Median percapita_all                                                                     
+        119                3    0.5066             0.4905    7.7811  Middle Fat_Median percapita_all                                                                         
+        120                3    0.5065             0.4904    7.8053  Middle Carbohydrate_Median percapita_all                                                                
+        121                3    0.5052             0.4890    8.0659  Higher Protein_Median percapita_all                                                                     
+        122                3    0.5049             0.4888    8.1154  Higher Fat_Median percapita_all                                                                         
+        123                3    0.5048             0.4887    8.1364  Higher Carbohydrate_Median percapita_all                                                                
+        124                3    0.4968             0.4804    9.6918  Lowest All Carbohydrate_Median                                                                          
+        125                3    0.4965             0.4801    9.7428  Lowest All Fat_Median                                                                                   
+        126                3    0.4964             0.4800    9.7659  Lowest All Protein_Median                                                                               
+        127                3    0.4956             0.4792    9.9171  Low All Calories_Median                                                                                 
+        128                3    0.4896             0.4729   11.0887  Lowest Fat_Median Protein_Median                                                                        
+        129                3    0.4874             0.4707   11.5134  Lowest Fat_Median Carbohydrate_Median                                                                   
+        130                3    0.4872             0.4705   11.5531  Lowest Protein_Median Carbohydrate_Median                                                               
+        131                3    0.4805             0.4636   12.8547  Low Calories_Median Fat_Median                                                                          
+        132                3    0.4788             0.4618   13.1904  Low Calories_Median Carbohydrate_Median                                                                 
+        133                3    0.4783             0.4613   13.2802  Low Calories_Median Protein_Median                                                                      
+        134                3    0.4667             0.4493   15.5316  Low All Carbohydrate_Median                                                                             
+        135                3    0.4659             0.4485   15.6909  Low All Fat_Median                                                                                      
+        136                3    0.4657             0.4483   15.7184  Low All Protein_Median                                                                                  
+        137                3    0.4602             0.4426   16.7940  Middle All Calories_Median                                                                              
+        138                3    0.4573             0.4396   17.3627  Low Fat_Median Protein_Median                                                                           
+        139                3    0.4546             0.4368   17.8773  Low Fat_Median Carbohydrate_Median                                                                      
+        140                3    0.4545             0.4367   17.8949  Low Protein_Median Carbohydrate_Median                                                                  
+        141                3    0.4523             0.4344   18.3272  Middle Calories_Median Fat_Median                                                                       
+        142                3    0.4503             0.4324   18.7202  Middle Calories_Median Carbohydrate_Median                                                              
+        143                3    0.4499             0.4319   18.7993  Middle Calories_Median Protein_Median                                                                   
+        144                3    0.4425             0.4244   20.2255  Higher All Calories_Median                                                                              
+        145                3    0.4399             0.4216   20.7418  Higher Calories_Median Fat_Median                                                                       
+        146                3    0.4378             0.4194   21.1518  Higher Calories_Median Carbohydrate_Median                                                              
+        147                3    0.4374             0.4190   21.2268  Higher Calories_Median Protein_Median                                                                   
+        148                3    0.4301             0.4115   22.6406  Middle All Carbohydrate_Median                                                                          
+        149                3    0.4296             0.4110   22.7339  Middle All Fat_Median                                                                                   
+        150                3    0.4292             0.4106   22.8167  Middle All Protein_Median                                                                               
+        151                3    0.4282             0.4095   23.0129  Middle Fat_Median Protein_Median                                                                        
+        152                3    0.4254             0.4067   23.5462  Middle Protein_Median Carbohydrate_Median                                                               
+        153                3    0.4252             0.4064   23.5965  Middle Fat_Median Carbohydrate_Median                                                                   
+        154                3    0.4153             0.3963   25.5074  Higher Fat_Median Protein_Median                                                                        
+        155                3    0.4130             0.3938   25.9622  Higher All Fat_Median                                                                                   
+        156                3    0.4128             0.3936   26.0047  Higher All Carbohydrate_Median                                                                          
+        157                3    0.4126             0.3935   26.0268  Higher Protein_Median Carbohydrate_Median                                                               
+        158                3    0.4123             0.3931   26.1013  Higher All Protein_Median                                                                               
+        159                3    0.4122             0.3930   26.1187  Higher Fat_Median Carbohydrate_Median                                                                   
+        160                3    0.4082             0.3889   26.8987  All Calories_Median Fat_Median                                                                          
+        161                3    0.4061             0.3867   27.2986  All Calories_Median Carbohydrate_Median                                                                 
+        162                3    0.4042             0.3848   27.6593  All Calories_Median Protein_Median                                                                      
+        163                3    0.3906             0.3707   30.3047  All Fat_Median Protein_Median                                                                           
+        164                3    0.3855             0.3655   31.2872  All Fat_Median Carbohydrate_Median                                                                      
+        165                3    0.3837             0.3636   31.6460  All Protein_Median Carbohydrate_Median                                                                  
+        166                3    0.3108             0.2883   45.7977  Calories_Median Fat_Median percapita_all                                                                
+        167                3    0.3088             0.2863   46.1875  Calories_Median Protein_Median percapita_all                                                            
+        168                3    0.3085             0.2859   46.2470  Calories_Median Carbohydrate_Median percapita_all                                                       
+        169                3    0.2978             0.2749   48.3282  Protein_Median Carbohydrate_Median percapita_all                                                        
+        170                3    0.2949             0.2719   48.8856  Fat_Median Carbohydrate_Median percapita_all                                                            
+        171                3    0.2947             0.2717   48.9225  Fat_Median Protein_Median percapita_all                                                                 
+        172                3    0.0508             0.0198   96.2783  Calories_Median Protein_Median Carbohydrate_Median                                                      
+        173                3    0.0500             0.0190   96.4258  Calories_Median Fat_Median Protein_Median                                                               
+        174                3    0.0496             0.0186   96.5049  Calories_Median Fat_Median Carbohydrate_Median                                                          
+        175                3    0.0266            -0.0052  100.9808  Fat_Median Protein_Median Carbohydrate_Median                                                           
+        176                4    0.5554             0.5358    0.3215  Higher Middle All Calories_Median                                                                       
+        177                4    0.5554             0.5358    0.3215  Higher Low All Calories_Median                                                                          
+        178                4    0.5554             0.5358    0.3215  Higher Lowest All Calories_Median                                                                       
+        179                4    0.5554             0.5358    0.3215  Middle Low All Calories_Median                                                                          
+        180                4    0.5554             0.5358    0.3215  Middle Lowest All Calories_Median                                                                       
+        181                4    0.5554             0.5358    0.3215  Low Lowest All Calories_Median                                                                          
+        182                4    0.5473             0.5274    1.8916  Higher Middle Calories_Median percapita_all                                                             
+        183                4    0.5473             0.5274    1.8916  Higher Low Calories_Median percapita_all                                                                
+        184                4    0.5473             0.5274    1.8916  Higher Lowest Calories_Median percapita_all                                                             
+        185                4    0.5473             0.5274    1.8916  Middle Low Calories_Median percapita_all                                                                
+        186                4    0.5473             0.5274    1.8916  Middle Lowest Calories_Median percapita_all                                                             
+        187                4    0.5473             0.5274    1.8916  Low Lowest Calories_Median percapita_all                                                                
+        188                4    0.5469             0.5270    1.9688  Higher Middle Calories_Median Carbohydrate_Median                                                       
+        189                4    0.5469             0.5270    1.9688  Higher Low Calories_Median Carbohydrate_Median                                                          
+        190                4    0.5469             0.5270    1.9688  Higher Lowest Calories_Median Carbohydrate_Median                                                       
+        191                4    0.5469             0.5270    1.9688  Middle Low Calories_Median Carbohydrate_Median                                                          
+        192                4    0.5469             0.5270    1.9688  Middle Lowest Calories_Median Carbohydrate_Median                                                       
+        193                4    0.5469             0.5270    1.9688  Low Lowest Calories_Median Carbohydrate_Median                                                          
+        194                4    0.5465             0.5266    2.0413  Higher Middle Calories_Median Fat_Median                                                                
+        195                4    0.5465             0.5266    2.0413  Higher Low Calories_Median Fat_Median                                                                   
+        196                4    0.5465             0.5266    2.0413  Higher Lowest Calories_Median Fat_Median                                                                
+        197                4    0.5465             0.5266    2.0413  Middle Low Calories_Median Fat_Median                                                                   
+        198                4    0.5465             0.5266    2.0413  Middle Lowest Calories_Median Fat_Median                                                                
+        199                4    0.5465             0.5266    2.0413  Low Lowest Calories_Median Fat_Median                                                                   
+        200                4    0.5461             0.5262    2.1156  Higher Middle Calories_Median Protein_Median                                                            
+        201                4    0.5461             0.5262    2.1156  Higher Low Calories_Median Protein_Median                                                               
+        202                4    0.5461             0.5262    2.1156  Higher Lowest Calories_Median Protein_Median                                                            
+        203                4    0.5461             0.5262    2.1156  Middle Low Calories_Median Protein_Median                                                               
+        204                4    0.5461             0.5262    2.1156  Middle Lowest Calories_Median Protein_Median                                                            
+        205                4    0.5461             0.5262    2.1156  Low Lowest Calories_Median Protein_Median                                                               
+        206                4    0.5458             0.5258    2.1835  Higher Middle Low Calories_Median                                                                       
+        207                4    0.5458             0.5258    2.1835  Higher Middle Lowest Calories_Median                                                                    
+        208                4    0.5458             0.5258    2.1835  Higher Low Lowest Calories_Median                                                                       
+        209                4    0.5458             0.5258    2.1835  Middle Low Lowest Calories_Median                                                                       
+        210                4    0.5414             0.5212    3.0315  Higher Middle All percapita_all                                                                         
+        211                4    0.5414             0.5212    3.0315  Higher Low All percapita_all                                                                            
+        212                4    0.5414             0.5212    3.0315  Higher Lowest All percapita_all                                                                         
+        213                4    0.5414             0.5212    3.0315  Middle Low All percapita_all                                                                            
+        214                4    0.5414             0.5212    3.0315  Middle Lowest All percapita_all                                                                         
+        215                4    0.5414             0.5212    3.0315  Low Lowest All percapita_all                                                                            
+        216                4    0.5413             0.5211    3.0600  Higher Middle All Fat_Median                                                                            
+        217                4    0.5413             0.5211    3.0600  Higher Low All Fat_Median                                                                               
+        218                4    0.5413             0.5211    3.0600  Higher Lowest All Fat_Median                                                                            
+        219                4    0.5413             0.5211    3.0600  Middle Low All Fat_Median                                                                               
+        220                4    0.5413             0.5211    3.0600  Middle Lowest All Fat_Median                                                                            
+        221                4    0.5413             0.5211    3.0600  Low Lowest All Fat_Median                                                                               
+        222                4    0.5404             0.5202    3.2298  Higher Middle All Protein_Median                                                                        
+        223                4    0.5404             0.5202    3.2298  Higher Low All Protein_Median                                                                           
+        224                4    0.5404             0.5202    3.2298  Higher Lowest All Protein_Median                                                                        
+        225                4    0.5404             0.5202    3.2298  Middle Low All Protein_Median                                                                           
+        226                4    0.5404             0.5202    3.2298  Middle Lowest All Protein_Median                                                                        
+        227                4    0.5404             0.5202    3.2298  Low Lowest All Protein_Median                                                                           
+        228                4    0.5404             0.5202    3.2300  Higher Middle All Carbohydrate_Median                                                                   
+        229                4    0.5404             0.5202    3.2300  Higher Low All Carbohydrate_Median                                                                      
+        230                4    0.5404             0.5202    3.2300  Higher Lowest All Carbohydrate_Median                                                                   
+        231                4    0.5404             0.5202    3.2300  Middle Low All Carbohydrate_Median                                                                      
+        232                4    0.5404             0.5202    3.2300  Middle Lowest All Carbohydrate_Median                                                                   
+        233                4    0.5404             0.5202    3.2300  Low Lowest All Carbohydrate_Median                                                                      
+        234                4    0.5399             0.5197    3.3126  Higher Middle Low All                                                                                   
+        235                4    0.5399             0.5197    3.3126  Higher Middle Lowest All                                                                                
+        236                4    0.5399             0.5197    3.3126  Higher Low Lowest All                                                                                   
+        237                4    0.5399             0.5197    3.3126  Middle Low Lowest All                                                                                   
+        238                4    0.5344             0.5139    4.3965  Lowest All Calories_Median percapita_all                                                                
+        239                4    0.5343             0.5138    4.4176  Lowest Calories_Median Carbohydrate_Median percapita_all                                                
+        240                4    0.5340             0.5135    4.4685  Lowest Calories_Median Fat_Median percapita_all                                                         
+        241                4    0.5336             0.5131    4.5509  Lowest Calories_Median Protein_Median percapita_all                                                     
+        242                4    0.5333             0.5128    4.6041  All Calories_Median Carbohydrate_Median percapita_all                                                   
+        243                4    0.5321             0.5115    4.8392  Higher All Calories_Median percapita_all                                                                
+        244                4    0.5320             0.5114    4.8619  All Calories_Median Fat_Median percapita_all                                                            
+        245                4    0.5315             0.5109    4.9541  Middle All Calories_Median percapita_all                                                                
+        246                4    0.5313             0.5107    4.9821  Low All Calories_Median percapita_all                                                                   
+        247                4    0.5312             0.5106    5.0082  All Calories_Median Protein_Median percapita_all                                                        
+        248                4    0.5277             0.5069    5.6890  Low Calories_Median Carbohydrate_Median percapita_all                                                   
+        249                4    0.5274             0.5066    5.7484  Low Calories_Median Fat_Median percapita_all                                                            
+        250                4    0.5270             0.5063    5.8183  Low Calories_Median Protein_Median percapita_all                                                        
+        251                4    0.5259             0.5050    6.0469  Higher All Carbohydrate_Median percapita_all                                                            
+        252                4    0.5256             0.5048    6.0893  Higher All Fat_Median percapita_all                                                                     
+        253                4    0.5253             0.5044    6.1552  Higher Middle Fat_Median Protein_Median                                                                 
+        254                4    0.5253             0.5044    6.1552  Higher Low Fat_Median Protein_Median                                                                    
+        255                4    0.5253             0.5044    6.1552  Higher Lowest Fat_Median Protein_Median                                                                 
+        256                4    0.5253             0.5044    6.1552  Middle Low Fat_Median Protein_Median                                                                    
+        257                4    0.5253             0.5044    6.1552  Middle Lowest Fat_Median Protein_Median                                                                 
+        258                4    0.5253             0.5044    6.1552  Low Lowest Fat_Median Protein_Median                                                                    
+        259                4    0.5252             0.5043    6.1776  Higher All Protein_Median percapita_all                                                                 
+        260                4    0.5247             0.5038    6.2720  Higher Middle Protein_Median Carbohydrate_Median                                                        
+        261                4    0.5247             0.5038    6.2720  Higher Low Protein_Median Carbohydrate_Median                                                           
+        262                4    0.5247             0.5038    6.2720  Higher Lowest Protein_Median Carbohydrate_Median                                                        
+        263                4    0.5247             0.5038    6.2720  Middle Low Protein_Median Carbohydrate_Median                                                           
+        264                4    0.5247             0.5038    6.2720  Middle Lowest Protein_Median Carbohydrate_Median                                                        
+        265                4    0.5247             0.5038    6.2720  Low Lowest Protein_Median Carbohydrate_Median                                                           
+        266                4    0.5246             0.5037    6.2862  Middle All Carbohydrate_Median percapita_all                                                            
+        267                4    0.5245             0.5036    6.3041  Middle All Fat_Median percapita_all                                                                     
+        268                4    0.5241             0.5032    6.3830  Middle All Protein_Median percapita_all                                                                 
+        269                4    0.5240             0.5031    6.4044  Higher Middle Fat_Median Carbohydrate_Median                                                            
+        270                4    0.5240             0.5031    6.4044  Higher Low Fat_Median Carbohydrate_Median                                                               
+        271                4    0.5240             0.5031    6.4044  Higher Lowest Fat_Median Carbohydrate_Median                                                            
+        272                4    0.5240             0.5031    6.4044  Middle Low Fat_Median Carbohydrate_Median                                                               
+        273                4    0.5240             0.5031    6.4044  Middle Lowest Fat_Median Carbohydrate_Median                                                            
+        274                4    0.5240             0.5031    6.4044  Low Lowest Fat_Median Carbohydrate_Median                                                               
+        275                4    0.5240             0.5030    6.4163  Lowest All Calories_Median Fat_Median                                                                   
+        276                4    0.5239             0.5030    6.4256  Higher Middle Protein_Median percapita_all                                                              
+        277                4    0.5239             0.5030    6.4256  Higher Low Protein_Median percapita_all                                                                 
+        278                4    0.5239             0.5030    6.4256  Higher Lowest Protein_Median percapita_all                                                              
+        279                4    0.5239             0.5030    6.4256  Middle Low Protein_Median percapita_all                                                                 
+        280                4    0.5239             0.5030    6.4256  Middle Lowest Protein_Median percapita_all                                                              
+        281                4    0.5239             0.5030    6.4256  Low Lowest Protein_Median percapita_all                                                                 
+        282                4    0.5239             0.5030    6.4262  Higher Middle Low Protein_Median                                                                        
+        283                4    0.5239             0.5030    6.4262  Higher Middle Lowest Protein_Median                                                                     
+        284                4    0.5239             0.5030    6.4262  Higher Low Lowest Protein_Median                                                                        
+        285                4    0.5239             0.5030    6.4262  Middle Low Lowest Protein_Median                                                                        
+        286                4    0.5239             0.5029    6.4353  Higher Middle Fat_Median percapita_all                                                                  
+        287                4    0.5239             0.5029    6.4353  Higher Low Fat_Median percapita_all                                                                     
+        288                4    0.5239             0.5029    6.4353  Higher Lowest Fat_Median percapita_all                                                                  
+        289                4    0.5239             0.5029    6.4353  Middle Low Fat_Median percapita_all                                                                     
+        290                4    0.5239             0.5029    6.4353  Middle Lowest Fat_Median percapita_all                                                                  
+        291                4    0.5239             0.5029    6.4353  Low Lowest Fat_Median percapita_all                                                                     
+        292                4    0.5239             0.5029    6.4372  Higher Middle Low Fat_Median                                                                            
+        293                4    0.5239             0.5029    6.4372  Higher Middle Lowest Fat_Median                                                                         
+        294                4    0.5239             0.5029    6.4372  Higher Low Lowest Fat_Median                                                                            
+        295                4    0.5239             0.5029    6.4372  Middle Low Lowest Fat_Median                                                                            
+        296                4    0.5236             0.5027    6.4862  Higher Middle Carbohydrate_Median percapita_all                                                         
+        297                4    0.5236             0.5027    6.4862  Higher Low Carbohydrate_Median percapita_all                                                            
+        298                4    0.5236             0.5027    6.4862  Higher Lowest Carbohydrate_Median percapita_all                                                         
+        299                4    0.5236             0.5027    6.4862  Middle Low Carbohydrate_Median percapita_all                                                            
+        300                4    0.5236             0.5027    6.4862  Middle Lowest Carbohydrate_Median percapita_all                                                         
+        301                4    0.5236             0.5027    6.4862  Low Lowest Carbohydrate_Median percapita_all                                                            
+        302                4    0.5236             0.5027    6.4870  Higher Middle Low Carbohydrate_Median                                                                   
+        303                4    0.5236             0.5027    6.4870  Higher Middle Lowest Carbohydrate_Median                                                                
+        304                4    0.5236             0.5027    6.4870  Higher Low Lowest Carbohydrate_Median                                                                   
+        305                4    0.5236             0.5027    6.4870  Middle Low Lowest Carbohydrate_Median                                                                   
+        306                4    0.5235             0.5026    6.5012  Lowest All Calories_Median Protein_Median                                                               
+        307                4    0.5234             0.5025    6.5181  Lowest All Calories_Median Carbohydrate_Median                                                          
+        308                4    0.5234             0.5025    6.5215  All Fat_Median Protein_Median percapita_all                                                             
+        309                4    0.5234             0.5024    6.5277  Higher Middle Low percapita_all                                                                         
+        310                4    0.5234             0.5024    6.5277  Higher Middle Lowest percapita_all                                                                      
+        311                4    0.5234             0.5024    6.5277  Higher Low Lowest percapita_all                                                                         
+        312                4    0.5234             0.5024    6.5277  Middle Low Lowest percapita_all                                                                         
+        313                4    0.5234             0.5024    6.5280  Higher Middle Low Lowest                                                                                
+        314                4    0.5227             0.5018    6.6549  Middle Calories_Median Carbohydrate_Median percapita_all                                                
+        315                4    0.5226             0.5016    6.6790  Low All Fat_Median percapita_all                                                                        
+        316                4    0.5224             0.5014    6.7152  All Fat_Median Carbohydrate_Median percapita_all                                                        
+        317                4    0.5224             0.5014    6.7156  Lowest All Fat_Median percapita_all                                                                     
+        318                4    0.5224             0.5014    6.7203  Middle Calories_Median Fat_Median percapita_all                                                         
+        319                4    0.5224             0.5014    6.7203  Low All Carbohydrate_Median percapita_all                                                               
+        320                4    0.5223             0.5013    6.7368  Low All Protein_Median percapita_all                                                                    
+        321                4    0.5222             0.5012    6.7547  Lowest All Protein_Median percapita_all                                                                 
+        322                4    0.5221             0.5011    6.7811  Middle Calories_Median Protein_Median percapita_all                                                     
+        323                4    0.5220             0.5009    6.8066  All Protein_Median Carbohydrate_Median percapita_all                                                    
+        324                4    0.5219             0.5009    6.8073  Lowest All Carbohydrate_Median percapita_all                                                            
+        325                4    0.5207             0.4996    7.0497  Higher Calories_Median Carbohydrate_Median percapita_all                                                
+        326                4    0.5204             0.4993    7.1173  Higher Calories_Median Fat_Median percapita_all                                                         
+        327                4    0.5201             0.4990    7.1745  Higher Calories_Median Protein_Median percapita_all                                                     
+        328                4    0.5172             0.4960    7.7283  Lowest Fat_Median Protein_Median percapita_all                                                          
+        329                4    0.5167             0.4954    7.8319  Lowest Protein_Median Carbohydrate_Median percapita_all                                                 
+        330                4    0.5161             0.4948    7.9486  Lowest Fat_Median Carbohydrate_Median percapita_all                                                     
+        331                4    0.5130             0.4916    8.5408  Lowest Calories_Median Fat_Median Carbohydrate_Median                                                   
+        332                4    0.5128             0.4914    8.5815  Lowest Calories_Median Protein_Median Carbohydrate_Median                                               
+        333                4    0.5119             0.4905    8.7496  Low Fat_Median Protein_Median percapita_all                                                             
+        334                4    0.5118             0.4904    8.7710  Lowest Calories_Median Fat_Median Protein_Median                                                        
+        335                4    0.5115             0.4900    8.8327  Low Protein_Median Carbohydrate_Median percapita_all                                                    
+        336                4    0.5109             0.4894    8.9591  Low Fat_Median Carbohydrate_Median percapita_all                                                        
+        337                4    0.5078             0.4861    9.5596  Middle Fat_Median Protein_Median percapita_all                                                          
+        338                4    0.5074             0.4858    9.6264  Middle Protein_Median Carbohydrate_Median percapita_all                                                 
+        339                4    0.5067             0.4850    9.7618  Middle Fat_Median Carbohydrate_Median percapita_all                                                     
+        340                4    0.5060             0.4843    9.8969  Higher Fat_Median Protein_Median percapita_all                                                          
+        341                4    0.5057             0.4840    9.9569  Higher Protein_Median Carbohydrate_Median percapita_all                                                 
+        342                4    0.5050             0.4832   10.0963  Higher Fat_Median Carbohydrate_Median percapita_all                                                     
+        343                4    0.4987             0.4767   11.3212  Lowest All Protein_Median Carbohydrate_Median                                                           
+        344                4    0.4983             0.4763   11.3905  Lowest All Fat_Median Protein_Median                                                                    
+        345                4    0.4974             0.4753   11.5810  Lowest All Fat_Median Carbohydrate_Median                                                               
+        346                4    0.4967             0.4745   11.7140  Low All Calories_Median Fat_Median                                                                      
+        347                4    0.4961             0.4740   11.8221  Low All Calories_Median Protein_Median                                                                  
+        348                4    0.4958             0.4736   11.8919  Low All Calories_Median Carbohydrate_Median                                                             
+        349                4    0.4917             0.4694   12.6804  Lowest Fat_Median Protein_Median Carbohydrate_Median                                                    
+        350                4    0.4816             0.4588   14.6497  Low Calories_Median Fat_Median Carbohydrate_Median                                                      
+        351                4    0.4806             0.4577   14.8383  Low Calories_Median Protein_Median Carbohydrate_Median                                                  
+        352                4    0.4806             0.4577   14.8429  Low Calories_Median Fat_Median Protein_Median                                                           
+        353                4    0.4694             0.4461   17.0090  Low All Protein_Median Carbohydrate_Median                                                              
+        354                4    0.4681             0.4447   17.2596  Low All Fat_Median Protein_Median                                                                       
+        355                4    0.4674             0.4439   17.4050  Low All Fat_Median Carbohydrate_Median                                                                  
+        356                4    0.4617             0.4380   18.5052  Middle All Calories_Median Fat_Median                                                                   
+        357                4    0.4606             0.4369   18.7145  Middle All Calories_Median Protein_Median                                                               
+        358                4    0.4603             0.4366   18.7768  Middle All Calories_Median Carbohydrate_Median                                                          
+        359                4    0.4601             0.4364   18.8161  Low Fat_Median Protein_Median Carbohydrate_Median                                                       
+        360                4    0.4532             0.4292   20.1476  Middle Calories_Median Fat_Median Carbohydrate_Median                                                   
+        361                4    0.4524             0.4284   20.3037  Middle Calories_Median Fat_Median Protein_Median                                                        
+        362                4    0.4518             0.4277   20.4319  Middle Calories_Median Protein_Median Carbohydrate_Median                                               
+        363                4    0.4444             0.4200   21.8653  Higher All Calories_Median Fat_Median                                                                   
+        364                4    0.4429             0.4184   22.1606  Higher All Calories_Median Protein_Median                                                               
+        365                4    0.4427             0.4182   22.1975  Higher All Calories_Median Carbohydrate_Median                                                          
+        366                4    0.4407             0.4162   22.5733  Higher Calories_Median Fat_Median Carbohydrate_Median                                                   
+        367                4    0.4400             0.4154   22.7127  Higher Calories_Median Fat_Median Protein_Median                                                        
+        368                4    0.4391             0.4144   22.8908  Higher Calories_Median Protein_Median Carbohydrate_Median                                               
+        369                4    0.4333             0.4084   24.0217  Middle All Protein_Median Carbohydrate_Median                                                           
+        370                4    0.4326             0.4076   24.1559  Middle All Fat_Median Protein_Median                                                                    
+        371                4    0.4317             0.4067   24.3312  Middle Fat_Median Protein_Median Carbohydrate_Median                                                    
+        372                4    0.4311             0.4061   24.4394  Middle All Fat_Median Carbohydrate_Median                                                               
+        373                4    0.4192             0.3936   26.7626  Higher Fat_Median Protein_Median Carbohydrate_Median                                                    
+        374                4    0.4164             0.3908   27.2888  Higher All Fat_Median Protein_Median                                                                    
+        375                4    0.4159             0.3902   27.3913  Higher All Protein_Median Carbohydrate_Median                                                           
+        376                4    0.4142             0.3884   27.7328  Higher All Fat_Median Carbohydrate_Median                                                               
+        377                4    0.4106             0.3847   28.4153  All Calories_Median Fat_Median Carbohydrate_Median                                                      
+        378                4    0.4089             0.3829   28.7481  All Calories_Median Fat_Median Protein_Median                                                           
+        379                4    0.4077             0.3817   28.9783  All Calories_Median Protein_Median Carbohydrate_Median                                                  
+        380                4    0.3921             0.3653   32.0250  All Fat_Median Protein_Median Carbohydrate_Median                                                       
+        381                4    0.3108             0.2805   47.7918  Calories_Median Fat_Median Carbohydrate_Median percapita_all                                            
+        382                4    0.3108             0.2805   47.7928  Calories_Median Fat_Median Protein_Median percapita_all                                                 
+        383                4    0.3088             0.2784   48.1860  Calories_Median Protein_Median Carbohydrate_Median percapita_all                                        
+        384                4    0.2982             0.2673   50.2525  Fat_Median Protein_Median Carbohydrate_Median percapita_all                                             
+        385                4    0.0508             0.0091   98.2783  Calories_Median Fat_Median Protein_Median Carbohydrate_Median                                           
+        386                5    0.5584             0.5339    1.7224  Higher Middle All Calories_Median Carbohydrate_Median                                                   
+        387                5    0.5584             0.5339    1.7224  Higher Low All Calories_Median Carbohydrate_Median                                                      
+        388                5    0.5584             0.5339    1.7224  Higher Lowest All Calories_Median Carbohydrate_Median                                                   
+        389                5    0.5584             0.5339    1.7224  Middle Low All Calories_Median Carbohydrate_Median                                                      
+        390                5    0.5584             0.5339    1.7224  Middle Lowest All Calories_Median Carbohydrate_Median                                                   
+        391                5    0.5584             0.5339    1.7224  Low Lowest All Calories_Median Carbohydrate_Median                                                      
+        392                5    0.5568             0.5321    2.0475  Higher Middle All Calories_Median Fat_Median                                                            
+        393                5    0.5568             0.5321    2.0475  Higher Low All Calories_Median Fat_Median                                                               
+        394                5    0.5568             0.5321    2.0475  Higher Lowest All Calories_Median Fat_Median                                                            
+        395                5    0.5568             0.5321    2.0475  Middle Low All Calories_Median Fat_Median                                                               
+        396                5    0.5568             0.5321    2.0475  Middle Lowest All Calories_Median Fat_Median                                                            
+        397                5    0.5568             0.5321    2.0475  Low Lowest All Calories_Median Fat_Median                                                               
+        398                5    0.5556             0.5309    2.2823  Higher Middle All Calories_Median Protein_Median                                                        
+        399                5    0.5556             0.5309    2.2823  Higher Low All Calories_Median Protein_Median                                                           
+        400                5    0.5556             0.5309    2.2823  Higher Lowest All Calories_Median Protein_Median                                                        
+        401                5    0.5556             0.5309    2.2823  Middle Low All Calories_Median Protein_Median                                                           
+        402                5    0.5556             0.5309    2.2823  Middle Lowest All Calories_Median Protein_Median                                                        
+        403                5    0.5556             0.5309    2.2823  Low Lowest All Calories_Median Protein_Median                                                           
+        404                5    0.5554             0.5307    2.3196  Higher Middle All Calories_Median percapita_all                                                         
+        405                5    0.5554             0.5307    2.3196  Higher Low All Calories_Median percapita_all                                                            
+        406                5    0.5554             0.5307    2.3196  Higher Lowest All Calories_Median percapita_all                                                         
+        407                5    0.5554             0.5307    2.3196  Middle Low All Calories_Median percapita_all                                                            
+        408                5    0.5554             0.5307    2.3196  Middle Lowest All Calories_Median percapita_all                                                         
+        409                5    0.5554             0.5307    2.3196  Low Lowest All Calories_Median percapita_all                                                            
+        410                5    0.5554             0.5307    2.3215  Higher Middle Low All Calories_Median                                                                   
+        411                5    0.5554             0.5307    2.3215  Higher Middle Lowest All Calories_Median                                                                
+        412                5    0.5554             0.5307    2.3215  Higher Low Lowest All Calories_Median                                                                   
+        413                5    0.5554             0.5307    2.3215  Middle Low Lowest All Calories_Median                                                                   
+        414                5    0.5492             0.5241    3.5263  Higher Middle Calories_Median Protein_Median Carbohydrate_Median                                        
+        415                5    0.5492             0.5241    3.5263  Higher Low Calories_Median Protein_Median Carbohydrate_Median                                           
+        416                5    0.5492             0.5241    3.5263  Higher Lowest Calories_Median Protein_Median Carbohydrate_Median                                        
+        417                5    0.5492             0.5241    3.5263  Middle Low Calories_Median Protein_Median Carbohydrate_Median                                           
+        418                5    0.5492             0.5241    3.5263  Middle Lowest Calories_Median Protein_Median Carbohydrate_Median                                        
+        419                5    0.5492             0.5241    3.5263  Low Lowest Calories_Median Protein_Median Carbohydrate_Median                                           
+        420                5    0.5485             0.5234    3.6612  Higher Middle Calories_Median Carbohydrate_Median percapita_all                                         
+        421                5    0.5485             0.5234    3.6612  Higher Low Calories_Median Carbohydrate_Median percapita_all                                            
+        422                5    0.5485             0.5234    3.6612  Higher Lowest Calories_Median Carbohydrate_Median percapita_all                                         
+        423                5    0.5485             0.5234    3.6612  Middle Low Calories_Median Carbohydrate_Median percapita_all                                            
+        424                5    0.5485             0.5234    3.6612  Middle Lowest Calories_Median Carbohydrate_Median percapita_all                                         
+        425                5    0.5485             0.5234    3.6612  Low Lowest Calories_Median Carbohydrate_Median percapita_all                                            
+        426                5    0.5482             0.5231    3.7049  Higher Middle Calories_Median Fat_Median percapita_all                                                  
+        427                5    0.5482             0.5231    3.7049  Higher Low Calories_Median Fat_Median percapita_all                                                     
+        428                5    0.5482             0.5231    3.7049  Higher Lowest Calories_Median Fat_Median percapita_all                                                  
+        429                5    0.5482             0.5231    3.7049  Middle Low Calories_Median Fat_Median percapita_all                                                     
+        430                5    0.5482             0.5231    3.7049  Middle Lowest Calories_Median Fat_Median percapita_all                                                  
+        431                5    0.5482             0.5231    3.7049  Low Lowest Calories_Median Fat_Median percapita_all                                                     
+        432                5    0.5478             0.5227    3.7928  Higher Middle Calories_Median Fat_Median Carbohydrate_Median                                            
+        433                5    0.5478             0.5227    3.7928  Higher Low Calories_Median Fat_Median Carbohydrate_Median                                               
+        434                5    0.5478             0.5227    3.7928  Higher Lowest Calories_Median Fat_Median Carbohydrate_Median                                            
+        435                5    0.5478             0.5227    3.7928  Middle Low Calories_Median Fat_Median Carbohydrate_Median                                               
+        436                5    0.5478             0.5227    3.7928  Middle Lowest Calories_Median Fat_Median Carbohydrate_Median                                            
+        437                5    0.5478             0.5227    3.7928  Low Lowest Calories_Median Fat_Median Carbohydrate_Median                                               
+        438                5    0.5477             0.5226    3.8083  Higher Middle Calories_Median Protein_Median percapita_all                                              
+        439                5    0.5477             0.5226    3.8083  Higher Low Calories_Median Protein_Median percapita_all                                                 
+        440                5    0.5477             0.5226    3.8083  Higher Lowest Calories_Median Protein_Median percapita_all                                              
+        441                5    0.5477             0.5226    3.8083  Middle Low Calories_Median Protein_Median percapita_all                                                 
+        442                5    0.5477             0.5226    3.8083  Middle Lowest Calories_Median Protein_Median percapita_all                                              
+        443                5    0.5477             0.5226    3.8083  Low Lowest Calories_Median Protein_Median percapita_all                                                 
+        444                5    0.5473             0.5221    3.8916  Higher Middle Low Calories_Median percapita_all                                                         
+        445                5    0.5473             0.5221    3.8916  Higher Middle Lowest Calories_Median percapita_all                                                      
+        446                5    0.5473             0.5221    3.8916  Higher Low Lowest Calories_Median percapita_all                                                         
+        447                5    0.5473             0.5221    3.8916  Middle Low Lowest Calories_Median percapita_all                                                         
+        448                5    0.5469             0.5217    3.9688  Higher Middle Low Calories_Median Carbohydrate_Median                                                   
+        449                5    0.5469             0.5217    3.9688  Higher Middle Lowest Calories_Median Carbohydrate_Median                                                
+        450                5    0.5469             0.5217    3.9688  Higher Low Lowest Calories_Median Carbohydrate_Median                                                   
+        451                5    0.5469             0.5217    3.9688  Middle Low Lowest Calories_Median Carbohydrate_Median                                                   
+        452                5    0.5465             0.5213    4.0339  Higher Middle Calories_Median Fat_Median Protein_Median                                                 
+        453                5    0.5465             0.5213    4.0339  Higher Low Calories_Median Fat_Median Protein_Median                                                    
+        454                5    0.5465             0.5213    4.0339  Higher Lowest Calories_Median Fat_Median Protein_Median                                                 
+        455                5    0.5465             0.5213    4.0339  Middle Low Calories_Median Fat_Median Protein_Median                                                    
+        456                5    0.5465             0.5213    4.0339  Middle Lowest Calories_Median Fat_Median Protein_Median                                                 
+        457                5    0.5465             0.5213    4.0339  Low Lowest Calories_Median Fat_Median Protein_Median                                                    
+        458                5    0.5465             0.5213    4.0413  Higher Middle Low Calories_Median Fat_Median                                                            
+        459                5    0.5465             0.5213    4.0413  Higher Middle Lowest Calories_Median Fat_Median                                                         
+        460                5    0.5465             0.5213    4.0413  Higher Low Lowest Calories_Median Fat_Median                                                            
+        461                5    0.5465             0.5213    4.0413  Middle Low Lowest Calories_Median Fat_Median                                                            
+        462                5    0.5461             0.5209    4.1156  Higher Middle Low Calories_Median Protein_Median                                                        
+        463                5    0.5461             0.5209    4.1156  Higher Middle Lowest Calories_Median Protein_Median                                                     
+        464                5    0.5461             0.5209    4.1156  Higher Low Lowest Calories_Median Protein_Median                                                        
+        465                5    0.5461             0.5209    4.1156  Middle Low Lowest Calories_Median Protein_Median                                                        
+        466                5    0.5458             0.5205    4.1835  Higher Middle Low Lowest Calories_Median                                                                
+        467                5    0.5432             0.5178    4.6910  Higher Middle All Fat_Median Protein_Median                                                             
+        468                5    0.5432             0.5178    4.6910  Higher Low All Fat_Median Protein_Median                                                                
+        469                5    0.5432             0.5178    4.6910  Higher Lowest All Fat_Median Protein_Median                                                             
+        470                5    0.5432             0.5178    4.6910  Middle Low All Fat_Median Protein_Median                                                                
+        471                5    0.5432             0.5178    4.6910  Middle Lowest All Fat_Median Protein_Median                                                             
+        472                5    0.5432             0.5178    4.6910  Low Lowest All Fat_Median Protein_Median                                                                
+        473                5    0.5426             0.5171    4.8074  Higher Middle All Fat_Median percapita_all                                                              
+        474                5    0.5426             0.5171    4.8074  Higher Low All Fat_Median percapita_all                                                                 
+        475                5    0.5426             0.5171    4.8074  Higher Lowest All Fat_Median percapita_all                                                              
+        476                5    0.5426             0.5171    4.8074  Middle Low All Fat_Median percapita_all                                                                 
+        477                5    0.5426             0.5171    4.8074  Middle Lowest All Fat_Median percapita_all                                                              
+        478                5    0.5426             0.5171    4.8074  Low Lowest All Fat_Median percapita_all                                                                 
+        479                5    0.5421             0.5166    4.8998  Higher Middle All Carbohydrate_Median percapita_all                                                     
+        480                5    0.5421             0.5166    4.8998  Higher Low All Carbohydrate_Median percapita_all                                                        
+        481                5    0.5421             0.5166    4.8998  Higher Lowest All Carbohydrate_Median percapita_all                                                     
+        482                5    0.5421             0.5166    4.8998  Middle Low All Carbohydrate_Median percapita_all                                                        
+        483                5    0.5421             0.5166    4.8998  Middle Lowest All Carbohydrate_Median percapita_all                                                     
+        484                5    0.5421             0.5166    4.8998  Low Lowest All Carbohydrate_Median percapita_all                                                        
+        485                5    0.5419             0.5164    4.9424  Higher Middle All Fat_Median Carbohydrate_Median                                                        
+        486                5    0.5419             0.5164    4.9424  Higher Low All Fat_Median Carbohydrate_Median                                                           
+        487                5    0.5419             0.5164    4.9424  Higher Lowest All Fat_Median Carbohydrate_Median                                                        
+        488                5    0.5419             0.5164    4.9424  Middle Low All Fat_Median Carbohydrate_Median                                                           
+        489                5    0.5419             0.5164    4.9424  Middle Lowest All Fat_Median Carbohydrate_Median                                                        
+        490                5    0.5419             0.5164    4.9424  Low Lowest All Fat_Median Carbohydrate_Median                                                           
+        491                5    0.5418             0.5163    4.9560  Higher Middle All Protein_Median percapita_all                                                          
+        492                5    0.5418             0.5163    4.9560  Higher Low All Protein_Median percapita_all                                                             
+        493                5    0.5418             0.5163    4.9560  Higher Lowest All Protein_Median percapita_all                                                          
+        494                5    0.5418             0.5163    4.9560  Middle Low All Protein_Median percapita_all                                                             
+        495                5    0.5418             0.5163    4.9560  Middle Lowest All Protein_Median percapita_all                                                          
+        496                5    0.5418             0.5163    4.9560  Low Lowest All Protein_Median percapita_all                                                             
+        497                5    0.5414             0.5159    5.0315  Higher Middle Low All percapita_all                                                                     
+        498                5    0.5414             0.5159    5.0315  Higher Middle Lowest All percapita_all                                                                  
+        499                5    0.5414             0.5159    5.0315  Higher Low Lowest All percapita_all                                                                     
+        500                5    0.5414             0.5159    5.0315  Middle Low Lowest All percapita_all                                                                     
+        501                5    0.5413             0.5158    5.0600  Higher Middle Low All Fat_Median                                                                        
+        502                5    0.5413             0.5158    5.0600  Higher Middle Lowest All Fat_Median                                                                     
+        503                5    0.5413             0.5158    5.0600  Higher Low Lowest All Fat_Median                                                                        
+        504                5    0.5413             0.5158    5.0600  Middle Low Lowest All Fat_Median                                                                        
+        505                5    0.5405             0.5150    5.2009  Higher Middle All Protein_Median Carbohydrate_Median                                                    
+        506                5    0.5405             0.5150    5.2009  Higher Low All Protein_Median Carbohydrate_Median                                                       
+        507                5    0.5405             0.5150    5.2009  Higher Lowest All Protein_Median Carbohydrate_Median                                                    
+        508                5    0.5405             0.5150    5.2009  Middle Low All Protein_Median Carbohydrate_Median                                                       
+        509                5    0.5405             0.5150    5.2009  Middle Lowest All Protein_Median Carbohydrate_Median                                                    
+        510                5    0.5405             0.5150    5.2009  Low Lowest All Protein_Median Carbohydrate_Median                                                       
+        511                5    0.5404             0.5148    5.2298  Higher Middle Low All Protein_Median                                                                    
+        512                5    0.5404             0.5148    5.2298  Higher Middle Lowest All Protein_Median                                                                 
+        513                5    0.5404             0.5148    5.2298  Higher Low Lowest All Protein_Median                                                                    
+        514                5    0.5404             0.5148    5.2298  Middle Low Lowest All Protein_Median                                                                    
+        515                5    0.5404             0.5148    5.2300  Higher Middle Low All Carbohydrate_Median                                                               
+        516                5    0.5404             0.5148    5.2300  Higher Middle Lowest All Carbohydrate_Median                                                            
+        517                5    0.5404             0.5148    5.2300  Higher Low Lowest All Carbohydrate_Median                                                               
+        518                5    0.5404             0.5148    5.2300  Middle Low Lowest All Carbohydrate_Median                                                               
+        519                5    0.5399             0.5144    5.3126  Higher Middle Low Lowest All                                                                            
+        520                5    0.5360             0.5102    6.0807  Lowest Calories_Median Protein_Median Carbohydrate_Median percapita_all                                 
+        521                5    0.5357             0.5099    6.1309  Lowest All Calories_Median Carbohydrate_Median percapita_all                                            
+        522                5    0.5352             0.5094    6.2355  All Calories_Median Protein_Median Carbohydrate_Median percapita_all                                    
+        523                5    0.5351             0.5093    6.2510  Lowest All Calories_Median Fat_Median percapita_all                                                     
+        524                5    0.5351             0.5092    6.2587  Lowest Calories_Median Fat_Median Carbohydrate_Median percapita_all                                     
+        525                5    0.5350             0.5092    6.2750  Higher All Calories_Median Carbohydrate_Median percapita_all                                            
+        526                5    0.5345             0.5087    6.3644  Lowest All Calories_Median Protein_Median percapita_all                                                 
+        527                5    0.5344             0.5085    6.3922  All Calories_Median Fat_Median Carbohydrate_Median percapita_all                                        
+        528                5    0.5341             0.5082    6.4446  Middle All Calories_Median Carbohydrate_Median percapita_all                                            
+        529                5    0.5340             0.5081    6.4665  Lowest Calories_Median Fat_Median Protein_Median percapita_all                                          
+        530                5    0.5333             0.5074    6.5999  Low All Calories_Median Carbohydrate_Median percapita_all                                               
+        531                5    0.5330             0.5071    6.6627  Higher All Calories_Median Fat_Median percapita_all                                                     
+        532                5    0.5324             0.5064    6.7862  Middle All Calories_Median Fat_Median percapita_all                                                     
+        533                5    0.5321             0.5061    6.8305  Low All Calories_Median Fat_Median percapita_all                                                        
+        534                5    0.5321             0.5061    6.8338  Higher All Calories_Median Protein_Median percapita_all                                                 
+        535                5    0.5320             0.5060    6.8508  All Calories_Median Fat_Median Protein_Median percapita_all                                             
+        536                5    0.5315             0.5055    6.9469  Middle All Calories_Median Protein_Median percapita_all                                                 
+        537                5    0.5314             0.5054    6.9673  Low All Calories_Median Protein_Median percapita_all                                                    
+        538                5    0.5292             0.5031    7.3981  Low Calories_Median Protein_Median Carbohydrate_Median percapita_all                                    
+        539                5    0.5284             0.5022    7.5559  Low Calories_Median Fat_Median Carbohydrate_Median percapita_all                                        
+        540                5    0.5274             0.5012    7.7471  Low Calories_Median Fat_Median Protein_Median percapita_all                                             
+        541                5    0.5270             0.5007    7.8225  Higher All Fat_Median Protein_Median percapita_all                                                      
+        542                5    0.5269             0.5006    7.8515  Higher All Fat_Median Carbohydrate_Median percapita_all                                                 
+        543                5    0.5266             0.5003    7.9033  Higher Middle Fat_Median Protein_Median Carbohydrate_Median                                             
+        544                5    0.5266             0.5003    7.9033  Higher Low Fat_Median Protein_Median Carbohydrate_Median                                                
+        545                5    0.5266             0.5003    7.9033  Higher Lowest Fat_Median Protein_Median Carbohydrate_Median                                             
+        546                5    0.5266             0.5003    7.9033  Middle Low Fat_Median Protein_Median Carbohydrate_Median                                                
+        547                5    0.5266             0.5003    7.9033  Middle Lowest Fat_Median Protein_Median Carbohydrate_Median                                             
+        548                5    0.5266             0.5003    7.9033  Low Lowest Fat_Median Protein_Median Carbohydrate_Median                                                
+        549                5    0.5259             0.4995    8.0427  Middle All Fat_Median Protein_Median percapita_all                                                      
+        550                5    0.5259             0.4995    8.0446  Higher All Protein_Median Carbohydrate_Median percapita_all                                             
+        551                5    0.5256             0.4992    8.1045  Middle All Fat_Median Carbohydrate_Median percapita_all                                                 
+        552                5    0.5253             0.4990    8.1487  Higher Middle Fat_Median Protein_Median percapita_all                                                   
+        553                5    0.5253             0.4990    8.1487  Higher Low Fat_Median Protein_Median percapita_all                                                      
+        554                5    0.5253             0.4990    8.1487  Higher Lowest Fat_Median Protein_Median percapita_all                                                   
+        555                5    0.5253             0.4990    8.1487  Middle Low Fat_Median Protein_Median percapita_all                                                      
+        556                5    0.5253             0.4990    8.1487  Middle Lowest Fat_Median Protein_Median percapita_all                                                   
+        557                5    0.5253             0.4990    8.1487  Low Lowest Fat_Median Protein_Median percapita_all                                                      
+        558                5    0.5253             0.4989    8.1552  Higher Middle Low Fat_Median Protein_Median                                                             
+        559                5    0.5253             0.4989    8.1552  Higher Middle Lowest Fat_Median Protein_Median                                                          
+        560                5    0.5253             0.4989    8.1552  Higher Low Lowest Fat_Median Protein_Median                                                             
+        561                5    0.5253             0.4989    8.1552  Middle Low Lowest Fat_Median Protein_Median                                                             
+        562                5    0.5252             0.4988    8.1839  Lowest All Calories_Median Protein_Median Carbohydrate_Median                                           
+        563                5    0.5247             0.4983    8.2697  Higher Middle Protein_Median Carbohydrate_Median percapita_all                                          
+        564                5    0.5247             0.4983    8.2697  Higher Low Protein_Median Carbohydrate_Median percapita_all                                             
+        565                5    0.5247             0.4983    8.2697  Higher Lowest Protein_Median Carbohydrate_Median percapita_all                                          
+        566                5    0.5247             0.4983    8.2697  Middle Low Protein_Median Carbohydrate_Median percapita_all                                             
+        567                5    0.5247             0.4983    8.2697  Middle Lowest Protein_Median Carbohydrate_Median percapita_all                                          
+        568                5    0.5247             0.4983    8.2697  Low Lowest Protein_Median Carbohydrate_Median percapita_all                                             
+        569                5    0.5247             0.4983    8.2720  Higher Middle Low Protein_Median Carbohydrate_Median                                                    
+        570                5    0.5247             0.4983    8.2720  Higher Middle Lowest Protein_Median Carbohydrate_Median                                                 
+        571                5    0.5247             0.4983    8.2720  Higher Low Lowest Protein_Median Carbohydrate_Median                                                    
+        572                5    0.5247             0.4983    8.2720  Middle Low Lowest Protein_Median Carbohydrate_Median                                                    
+        573                5    0.5247             0.4983    8.2811  Middle All Protein_Median Carbohydrate_Median percapita_all                                             
+        574                5    0.5245             0.4981    8.3149  Lowest All Calories_Median Fat_Median Carbohydrate_Median                                               
+        575                5    0.5241             0.4976    8.3947  Middle Calories_Median Protein_Median Carbohydrate_Median percapita_all                                 
+        576                5    0.5240             0.4976    8.4018  Higher Middle Fat_Median Carbohydrate_Median percapita_all                                              
+        577                5    0.5240             0.4976    8.4018  Higher Low Fat_Median Carbohydrate_Median percapita_all                                                 
+        578                5    0.5240             0.4976    8.4018  Higher Lowest Fat_Median Carbohydrate_Median percapita_all                                              
+        579                5    0.5240             0.4976    8.4018  Middle Low Fat_Median Carbohydrate_Median percapita_all                                                 
+        580                5    0.5240             0.4976    8.4018  Middle Lowest Fat_Median Carbohydrate_Median percapita_all                                              
+        581                5    0.5240             0.4976    8.4018  Low Lowest Fat_Median Carbohydrate_Median percapita_all                                                 
+        582                5    0.5240             0.4976    8.4044  Higher Middle Low Fat_Median Carbohydrate_Median                                                        
+        583                5    0.5240             0.4976    8.4044  Higher Middle Lowest Fat_Median Carbohydrate_Median                                                     
+        584                5    0.5240             0.4976    8.4044  Higher Low Lowest Fat_Median Carbohydrate_Median                                                        
+        585                5    0.5240             0.4976    8.4044  Middle Low Lowest Fat_Median Carbohydrate_Median                                                        
+        586                5    0.5240             0.4976    8.4047  Lowest All Calories_Median Fat_Median Protein_Median                                                    
+        587                5    0.5239             0.4975    8.4256  Higher Middle Low Protein_Median percapita_all                                                          
+        588                5    0.5239             0.4975    8.4256  Higher Middle Lowest Protein_Median percapita_all                                                       
+        589                5    0.5239             0.4975    8.4256  Higher Low Lowest Protein_Median percapita_all                                                          
+        590                5    0.5239             0.4975    8.4256  Middle Low Lowest Protein_Median percapita_all                                                          
+        591                5    0.5239             0.4975    8.4262  Higher Middle Low Lowest Protein_Median                                                                 
+        592                5    0.5239             0.4975    8.4281  Low All Fat_Median Protein_Median percapita_all                                                         
+        593                5    0.5239             0.4974    8.4353  Higher Middle Low Fat_Median percapita_all                                                              
+        594                5    0.5239             0.4974    8.4353  Higher Middle Lowest Fat_Median percapita_all                                                           
+        595                5    0.5239             0.4974    8.4353  Higher Low Lowest Fat_Median percapita_all                                                              
+        596                5    0.5239             0.4974    8.4353  Middle Low Lowest Fat_Median percapita_all                                                              
+        597                5    0.5239             0.4974    8.4372  Higher Middle Low Lowest Fat_Median                                                                     
+        598                5    0.5237             0.4972    8.4693  Lowest All Fat_Median Protein_Median percapita_all                                                      
+        599                5    0.5236             0.4971    8.4862  Higher Middle Low Carbohydrate_Median percapita_all                                                     
+        600                5    0.5236             0.4971    8.4862  Higher Middle Lowest Carbohydrate_Median percapita_all                                                  
+        601                5    0.5236             0.4971    8.4862  Higher Low Lowest Carbohydrate_Median percapita_all                                                     
+        602                5    0.5236             0.4971    8.4862  Middle Low Lowest Carbohydrate_Median percapita_all                                                     
+        603                5    0.5236             0.4971    8.4870  Higher Middle Low Lowest Carbohydrate_Median                                                            
+        604                5    0.5234             0.4969    8.5213  All Fat_Median Protein_Median Carbohydrate_Median percapita_all                                         
+        605                5    0.5234             0.4969    8.5277  Higher Middle Low Lowest percapita_all                                                                  
+        606                5    0.5233             0.4968    8.5397  Middle Calories_Median Fat_Median Carbohydrate_Median percapita_all                                     
+        607                5    0.5232             0.4967    8.5699  Low All Fat_Median Carbohydrate_Median percapita_all                                                    
+        608                5    0.5226             0.4961    8.6847  Lowest All Fat_Median Carbohydrate_Median percapita_all                                                 
+        609                5    0.5225             0.4960    8.7011  Low All Protein_Median Carbohydrate_Median percapita_all                                                
+        610                5    0.5224             0.4959    8.7193  Middle Calories_Median Fat_Median Protein_Median percapita_all                                          
+        611                5    0.5222             0.4957    8.7545  Lowest All Protein_Median Carbohydrate_Median percapita_all                                             
+        612                5    0.5220             0.4954    8.8012  Higher Calories_Median Protein_Median Carbohydrate_Median percapita_all                                 
+        613                5    0.5213             0.4947    8.9413  Higher Calories_Median Fat_Median Carbohydrate_Median percapita_all                                     
+        614                5    0.5204             0.4937    9.1165  Higher Calories_Median Fat_Median Protein_Median percapita_all                                          
+        615                5    0.5182             0.4915    9.5316  Lowest Fat_Median Protein_Median Carbohydrate_Median percapita_all                                      
+        616                5    0.5136             0.4866   10.4307  Lowest Calories_Median Fat_Median Protein_Median Carbohydrate_Median                                    
+        617                5    0.5129             0.4858   10.5648  Low Fat_Median Protein_Median Carbohydrate_Median percapita_all                                         
+        618                5    0.5087             0.4814   11.3813  Middle Fat_Median Protein_Median Carbohydrate_Median percapita_all                                      
+        619                5    0.5069             0.4795   11.7207  Higher Fat_Median Protein_Median Carbohydrate_Median percapita_all                                      
+        620                5    0.5015             0.4738   12.7786  Lowest All Fat_Median Protein_Median Carbohydrate_Median                                                
+        621                5    0.4970             0.4691   13.6413  Low All Calories_Median Protein_Median Carbohydrate_Median                                              
+        622                5    0.4969             0.4689   13.6703  Low All Calories_Median Fat_Median Carbohydrate_Median                                                  
+        623                5    0.4967             0.4688   13.7048  Low All Calories_Median Fat_Median Protein_Median                                                       
+        624                5    0.4818             0.4530   16.5970  Low Calories_Median Fat_Median Protein_Median Carbohydrate_Median                                       
+        625                5    0.4729             0.4436   18.3273  Low All Fat_Median Protein_Median Carbohydrate_Median                                                   
+        626                5    0.4619             0.4320   20.4680  Middle All Calories_Median Fat_Median Carbohydrate_Median                                               
+        627                5    0.4617             0.4318   20.5050  Middle All Calories_Median Fat_Median Protein_Median                                                    
+        628                5    0.4613             0.4314   20.5767  Middle All Calories_Median Protein_Median Carbohydrate_Median                                           
+        629                5    0.4533             0.4230   22.1255  Middle Calories_Median Fat_Median Protein_Median Carbohydrate_Median                                    
+        630                5    0.4447             0.4138   23.8087  Higher All Calories_Median Fat_Median Carbohydrate_Median                                               
+        631                5    0.4444             0.4135   23.8625  Higher All Calories_Median Fat_Median Protein_Median                                                    
+        632                5    0.4437             0.4128   24.0034  Higher All Calories_Median Protein_Median Carbohydrate_Median                                           
+        633                5    0.4408             0.4097   24.5601  Higher Calories_Median Fat_Median Protein_Median Carbohydrate_Median                                    
+        634                5    0.4381             0.4069   25.0913  Middle All Fat_Median Protein_Median Carbohydrate_Median                                                
+        635                5    0.4215             0.3894   28.3009  Higher All Fat_Median Protein_Median Carbohydrate_Median                                                
+        636                5    0.4107             0.3779   30.4108  All Calories_Median Fat_Median Protein_Median Carbohydrate_Median                                       
+        637                5    0.3110             0.2727   49.7681  Calories_Median Fat_Median Protein_Median Carbohydrate_Median percapita_all                             
+        638                6    0.5619             0.5324    3.0425  Higher Middle All Calories_Median Protein_Median Carbohydrate_Median                                    
+        639                6    0.5619             0.5324    3.0425  Higher Low All Calories_Median Protein_Median Carbohydrate_Median                                       
+        640                6    0.5619             0.5324    3.0425  Higher Lowest All Calories_Median Protein_Median Carbohydrate_Median                                    
+        641                6    0.5619             0.5324    3.0425  Middle Low All Calories_Median Protein_Median Carbohydrate_Median                                       
+        642                6    0.5619             0.5324    3.0425  Middle Lowest All Calories_Median Protein_Median Carbohydrate_Median                                    
+        643                6    0.5619             0.5324    3.0425  Low Lowest All Calories_Median Protein_Median Carbohydrate_Median                                       
+        644                6    0.5604             0.5308    3.3435  Higher Middle All Calories_Median Fat_Median Carbohydrate_Median                                        
+        645                6    0.5604             0.5308    3.3435  Higher Low All Calories_Median Fat_Median Carbohydrate_Median                                           
+        646                6    0.5604             0.5308    3.3435  Higher Lowest All Calories_Median Fat_Median Carbohydrate_Median                                        
+        647                6    0.5604             0.5308    3.3435  Middle Low All Calories_Median Fat_Median Carbohydrate_Median                                           
+        648                6    0.5604             0.5308    3.3435  Middle Lowest All Calories_Median Fat_Median Carbohydrate_Median                                        
+        649                6    0.5604             0.5308    3.3435  Low Lowest All Calories_Median Fat_Median Carbohydrate_Median                                           
+        650                6    0.5584             0.5287    3.7224  Higher Middle All Calories_Median Carbohydrate_Median percapita_all                                     
+        651                6    0.5584             0.5287    3.7224  Higher Low All Calories_Median Carbohydrate_Median percapita_all                                        
+        652                6    0.5584             0.5287    3.7224  Higher Lowest All Calories_Median Carbohydrate_Median percapita_all                                     
+        653                6    0.5584             0.5287    3.7224  Middle Low All Calories_Median Carbohydrate_Median percapita_all                                        
+        654                6    0.5584             0.5287    3.7224  Middle Lowest All Calories_Median Carbohydrate_Median percapita_all                                     
+        655                6    0.5584             0.5287    3.7224  Low Lowest All Calories_Median Carbohydrate_Median percapita_all                                        
+        656                6    0.5584             0.5287    3.7224  Higher Middle Low All Calories_Median Carbohydrate_Median                                               
+        657                6    0.5584             0.5287    3.7224  Higher Middle Lowest All Calories_Median Carbohydrate_Median                                            
+        658                6    0.5584             0.5287    3.7224  Higher Low Lowest All Calories_Median Carbohydrate_Median                                               
+        659                6    0.5584             0.5287    3.7224  Middle Low Lowest All Calories_Median Carbohydrate_Median                                               
+        660                6    0.5568             0.5269    4.0415  Higher Middle All Calories_Median Fat_Median percapita_all                                              
+        661                6    0.5568             0.5269    4.0415  Higher Low All Calories_Median Fat_Median percapita_all                                                 
+        662                6    0.5568             0.5269    4.0415  Higher Lowest All Calories_Median Fat_Median percapita_all                                              
+        663                6    0.5568             0.5269    4.0415  Middle Low All Calories_Median Fat_Median percapita_all                                                 
+        664                6    0.5568             0.5269    4.0415  Middle Lowest All Calories_Median Fat_Median percapita_all                                              
+        665                6    0.5568             0.5269    4.0415  Low Lowest All Calories_Median Fat_Median percapita_all                                                 
+        666                6    0.5568             0.5269    4.0419  Higher Middle All Calories_Median Fat_Median Protein_Median                                             
+        667                6    0.5568             0.5269    4.0419  Higher Low All Calories_Median Fat_Median Protein_Median                                                
+        668                6    0.5568             0.5269    4.0419  Higher Lowest All Calories_Median Fat_Median Protein_Median                                             
+        669                6    0.5568             0.5269    4.0419  Middle Low All Calories_Median Fat_Median Protein_Median                                                
+        670                6    0.5568             0.5269    4.0419  Middle Lowest All Calories_Median Fat_Median Protein_Median                                             
+        671                6    0.5568             0.5269    4.0419  Low Lowest All Calories_Median Fat_Median Protein_Median                                                
+        672                6    0.5568             0.5269    4.0475  Higher Middle Low All Calories_Median Fat_Median                                                        
+        673                6    0.5568             0.5269    4.0475  Higher Middle Lowest All Calories_Median Fat_Median                                                     
+        674                6    0.5568             0.5269    4.0475  Higher Low Lowest All Calories_Median Fat_Median                                                        
+        675                6    0.5568             0.5269    4.0475  Middle Low Lowest All Calories_Median Fat_Median                                                        
+        676                6    0.5556             0.5256    4.2790  Higher Middle All Calories_Median Protein_Median percapita_all                                          
+        677                6    0.5556             0.5256    4.2790  Higher Low All Calories_Median Protein_Median percapita_all                                             
+        678                6    0.5556             0.5256    4.2790  Higher Lowest All Calories_Median Protein_Median percapita_all                                          
+        679                6    0.5556             0.5256    4.2790  Middle Low All Calories_Median Protein_Median percapita_all                                             
+        680                6    0.5556             0.5256    4.2790  Middle Lowest All Calories_Median Protein_Median percapita_all                                          
+        681                6    0.5556             0.5256    4.2790  Low Lowest All Calories_Median Protein_Median percapita_all                                             
+        682                6    0.5556             0.5256    4.2823  Higher Middle Low All Calories_Median Protein_Median                                                    
+        683                6    0.5556             0.5256    4.2823  Higher Middle Lowest All Calories_Median Protein_Median                                                 
+        684                6    0.5556             0.5256    4.2823  Higher Low Lowest All Calories_Median Protein_Median                                                    
+        685                6    0.5556             0.5256    4.2823  Middle Low Lowest All Calories_Median Protein_Median                                                    
+        686                6    0.5554             0.5254    4.3196  Higher Middle Low All Calories_Median percapita_all                                                     
+        687                6    0.5554             0.5254    4.3196  Higher Middle Lowest All Calories_Median percapita_all                                                  
+        688                6    0.5554             0.5254    4.3196  Higher Low Lowest All Calories_Median percapita_all                                                     
+        689                6    0.5554             0.5254    4.3196  Middle Low Lowest All Calories_Median percapita_all                                                     
+        690                6    0.5554             0.5254    4.3215  Higher Middle Low Lowest All Calories_Median                                                            
+        691                6    0.5511             0.5208    5.1492  Higher Middle Calories_Median Protein_Median Carbohydrate_Median percapita_all                          
+        692                6    0.5511             0.5208    5.1492  Higher Low Calories_Median Protein_Median Carbohydrate_Median percapita_all                             
+        693                6    0.5511             0.5208    5.1492  Higher Lowest Calories_Median Protein_Median Carbohydrate_Median percapita_all                          
+        694                6    0.5511             0.5208    5.1492  Middle Low Calories_Median Protein_Median Carbohydrate_Median percapita_all                             
+        695                6    0.5511             0.5208    5.1492  Middle Lowest Calories_Median Protein_Median Carbohydrate_Median percapita_all                          
+        696                6    0.5511             0.5208    5.1492  Low Lowest Calories_Median Protein_Median Carbohydrate_Median percapita_all                             
+        697                6    0.5496             0.5193    5.4328  Higher Middle Calories_Median Fat_Median Carbohydrate_Median percapita_all                              
+        698                6    0.5496             0.5193    5.4328  Higher Low Calories_Median Fat_Median Carbohydrate_Median percapita_all                                 
+        699                6    0.5496             0.5193    5.4328  Higher Lowest Calories_Median Fat_Median Carbohydrate_Median percapita_all                              
+        700                6    0.5496             0.5193    5.4328  Middle Low Calories_Median Fat_Median Carbohydrate_Median percapita_all                                 
+        701                6    0.5496             0.5193    5.4328  Middle Lowest Calories_Median Fat_Median Carbohydrate_Median percapita_all                              
+        702                6    0.5496             0.5193    5.4328  Low Lowest Calories_Median Fat_Median Carbohydrate_Median percapita_all                                 
+        703                6    0.5492             0.5188    5.5221  Higher Middle Calories_Median Fat_Median Protein_Median Carbohydrate_Median                             
+        704                6    0.5492             0.5188    5.5221  Higher Low Calories_Median Fat_Median Protein_Median Carbohydrate_Median                                
+        705                6    0.5492             0.5188    5.5221  Higher Lowest Calories_Median Fat_Median Protein_Median Carbohydrate_Median                             
+        706                6    0.5492             0.5188    5.5221  Middle Low Calories_Median Fat_Median Protein_Median Carbohydrate_Median                                
+        707                6    0.5492             0.5188    5.5221  Middle Lowest Calories_Median Fat_Median Protein_Median Carbohydrate_Median                             
+        708                6    0.5492             0.5188    5.5221  Low Lowest Calories_Median Fat_Median Protein_Median Carbohydrate_Median                                
+        709                6    0.5492             0.5188    5.5263  Higher Middle Low Calories_Median Protein_Median Carbohydrate_Median                                    
+        710                6    0.5492             0.5188    5.5263  Higher Middle Lowest Calories_Median Protein_Median Carbohydrate_Median                                 
+        711                6    0.5492             0.5188    5.5263  Higher Low Lowest Calories_Median Protein_Median Carbohydrate_Median                                    
+        712                6    0.5492             0.5188    5.5263  Middle Low Lowest Calories_Median Protein_Median Carbohydrate_Median                                    
+        713                6    0.5485             0.5180    5.6612  Higher Middle Low Calories_Median Carbohydrate_Median percapita_all                                     
+        714                6    0.5485             0.5180    5.6612  Higher Middle Lowest Calories_Median Carbohydrate_Median percapita_all                                  
+        715                6    0.5485             0.5180    5.6612  Higher Low Lowest Calories_Median Carbohydrate_Median percapita_all                                     
+        716                6    0.5485             0.5180    5.6612  Middle Low Lowest Calories_Median Carbohydrate_Median percapita_all                                     
+        717                6    0.5483             0.5178    5.6972  Higher Middle Calories_Median Fat_Median Protein_Median percapita_all                                   
+        718                6    0.5483             0.5178    5.6972  Higher Low Calories_Median Fat_Median Protein_Median percapita_all                                      
+        719                6    0.5483             0.5178    5.6972  Higher Lowest Calories_Median Fat_Median Protein_Median percapita_all                                   
+        720                6    0.5483             0.5178    5.6972  Middle Low Calories_Median Fat_Median Protein_Median percapita_all                                      
+        721                6    0.5483             0.5178    5.6972  Middle Lowest Calories_Median Fat_Median Protein_Median percapita_all                                   
+        722                6    0.5483             0.5178    5.6972  Low Lowest Calories_Median Fat_Median Protein_Median percapita_all                                      
+        723                6    0.5482             0.5178    5.7049  Higher Middle Low Calories_Median Fat_Median percapita_all                                              
+        724                6    0.5482             0.5178    5.7049  Higher Middle Lowest Calories_Median Fat_Median percapita_all                                           
+        725                6    0.5482             0.5178    5.7049  Higher Low Lowest Calories_Median Fat_Median percapita_all                                              
+        726                6    0.5482             0.5178    5.7049  Middle Low Lowest Calories_Median Fat_Median percapita_all                                              
+        727                6    0.5478             0.5173    5.7928  Higher Middle Low Calories_Median Fat_Median Carbohydrate_Median                                        
+        728                6    0.5478             0.5173    5.7928  Higher Middle Lowest Calories_Median Fat_Median Carbohydrate_Median                                     
+        729                6    0.5478             0.5173    5.7928  Higher Low Lowest Calories_Median Fat_Median Carbohydrate_Median                                        
+        730                6    0.5478             0.5173    5.7928  Middle Low Lowest Calories_Median Fat_Median Carbohydrate_Median                                        
+        731                6    0.5477             0.5172    5.8083  Higher Middle Low Calories_Median Protein_Median percapita_all                                          
+        732                6    0.5477             0.5172    5.8083  Higher Middle Lowest Calories_Median Protein_Median percapita_all                                       
+        733                6    0.5477             0.5172    5.8083  Higher Low Lowest Calories_Median Protein_Median percapita_all                                          
+        734                6    0.5477             0.5172    5.8083  Middle Low Lowest Calories_Median Protein_Median percapita_all                                          
+        735                6    0.5473             0.5167    5.8916  Higher Middle Low Lowest Calories_Median percapita_all                                                  
+        736                6    0.5469             0.5163    5.9688  Higher Middle Low Lowest Calories_Median Carbohydrate_Median                                            
+        737                6    0.5465             0.5160    6.0339  Higher Middle Low Calories_Median Fat_Median Protein_Median                                             
+        738                6    0.5465             0.5160    6.0339  Higher Middle Lowest Calories_Median Fat_Median Protein_Median                                          
+        739                6    0.5465             0.5160    6.0339  Higher Low Lowest Calories_Median Fat_Median Protein_Median                                             
+        740                6    0.5465             0.5160    6.0339  Middle Low Lowest Calories_Median Fat_Median Protein_Median                                             
+        741                6    0.5465             0.5159    6.0413  Higher Middle Low Lowest Calories_Median Fat_Median                                                     
+        742                6    0.5461             0.5155    6.1156  Higher Middle Low Lowest Calories_Median Protein_Median                                                 
+        743                6    0.5443             0.5136    6.4728  Higher Middle All Fat_Median Protein_Median percapita_all                                               
+        744                6    0.5443             0.5136    6.4728  Higher Low All Fat_Median Protein_Median percapita_all                                                  
+        745                6    0.5443             0.5136    6.4728  Higher Lowest All Fat_Median Protein_Median percapita_all                                               
+        746                6    0.5443             0.5136    6.4728  Middle Low All Fat_Median Protein_Median percapita_all                                                  
+        747                6    0.5443             0.5136    6.4728  Middle Lowest All Fat_Median Protein_Median percapita_all                                               
+        748                6    0.5443             0.5136    6.4728  Low Lowest All Fat_Median Protein_Median percapita_all                                                  
+        749                6    0.5434             0.5126    6.6375  Higher Middle All Fat_Median Carbohydrate_Median percapita_all                                          
+        750                6    0.5434             0.5126    6.6375  Higher Low All Fat_Median Carbohydrate_Median percapita_all                                             
+        751                6    0.5434             0.5126    6.6375  Higher Lowest All Fat_Median Carbohydrate_Median percapita_all                                          
+        752                6    0.5434             0.5126    6.6375  Middle Low All Fat_Median Carbohydrate_Median percapita_all                                             
+        753                6    0.5434             0.5126    6.6375  Middle Lowest All Fat_Median Carbohydrate_Median percapita_all                                          
+        754                6    0.5434             0.5126    6.6375  Low Lowest All Fat_Median Carbohydrate_Median percapita_all                                             
+        755                6    0.5432             0.5124    6.6886  Higher Middle All Fat_Median Protein_Median Carbohydrate_Median                                         
+        756                6    0.5432             0.5124    6.6886  Higher Low All Fat_Median Protein_Median Carbohydrate_Median                                            
+        757                6    0.5432             0.5124    6.6886  Higher Lowest All Fat_Median Protein_Median Carbohydrate_Median                                         
+        758                6    0.5432             0.5124    6.6886  Middle Low All Fat_Median Protein_Median Carbohydrate_Median                                            
+        759                6    0.5432             0.5124    6.6886  Middle Lowest All Fat_Median Protein_Median Carbohydrate_Median                                         
+        760                6    0.5432             0.5124    6.6886  Low Lowest All Fat_Median Protein_Median Carbohydrate_Median                                            
+        761                6    0.5432             0.5124    6.6910  Higher Middle Low All Fat_Median Protein_Median                                                         
+        762                6    0.5432             0.5124    6.6910  Higher Middle Lowest All Fat_Median Protein_Median                                                      
+        763                6    0.5432             0.5124    6.6910  Higher Low Lowest All Fat_Median Protein_Median                                                         
+        764                6    0.5432             0.5124    6.6910  Middle Low Lowest All Fat_Median Protein_Median                                                         
+        765                6    0.5426             0.5117    6.8074  Higher Middle Low All Fat_Median percapita_all                                                          
+        766                6    0.5426             0.5117    6.8074  Higher Middle Lowest All Fat_Median percapita_all                                                       
+        767                6    0.5426             0.5117    6.8074  Higher Low Lowest All Fat_Median percapita_all                                                          
+        768                6    0.5426             0.5117    6.8074  Middle Low Lowest All Fat_Median percapita_all                                                          
+        769                6    0.5421             0.5113    6.8874  Higher Middle All Protein_Median Carbohydrate_Median percapita_all                                      
+        770                6    0.5421             0.5113    6.8874  Higher Low All Protein_Median Carbohydrate_Median percapita_all                                         
+        771                6    0.5421             0.5113    6.8874  Higher Lowest All Protein_Median Carbohydrate_Median percapita_all                                      
+        772                6    0.5421             0.5113    6.8874  Middle Low All Protein_Median Carbohydrate_Median percapita_all                                         
+        773                6    0.5421             0.5113    6.8874  Middle Lowest All Protein_Median Carbohydrate_Median percapita_all                                      
+        774                6    0.5421             0.5113    6.8874  Low Lowest All Protein_Median Carbohydrate_Median percapita_all                                         
+        775                6    0.5421             0.5112    6.8998  Higher Middle Low All Carbohydrate_Median percapita_all                                                 
+        776                6    0.5421             0.5112    6.8998  Higher Middle Lowest All Carbohydrate_Median percapita_all                                              
+        777                6    0.5421             0.5112    6.8998  Higher Low Lowest All Carbohydrate_Median percapita_all                                                 
+        778                6    0.5421             0.5112    6.8998  Middle Low Lowest All Carbohydrate_Median percapita_all                                                 
+        779                6    0.5419             0.5110    6.9424  Higher Middle Low All Fat_Median Carbohydrate_Median                                                    
+        780                6    0.5419             0.5110    6.9424  Higher Middle Lowest All Fat_Median Carbohydrate_Median                                                 
+        781                6    0.5419             0.5110    6.9424  Higher Low Lowest All Fat_Median Carbohydrate_Median                                                    
+        782                6    0.5419             0.5110    6.9424  Middle Low Lowest All Fat_Median Carbohydrate_Median                                                    
+        783                6    0.5418             0.5109    6.9560  Higher Middle Low All Protein_Median percapita_all                                                      
+        784                6    0.5418             0.5109    6.9560  Higher Middle Lowest All Protein_Median percapita_all                                                   
+        785                6    0.5418             0.5109    6.9560  Higher Low Lowest All Protein_Median percapita_all                                                      
+        786                6    0.5418             0.5109    6.9560  Middle Low Lowest All Protein_Median percapita_all                                                      
+        787                6    0.5414             0.5105    7.0315  Higher Middle Low Lowest All percapita_all                                                              
+        788                6    0.5413             0.5103    7.0600  Higher Middle Low Lowest All Fat_Median                                                                 
+        789                6    0.5405             0.5095    7.2009  Higher Middle Low All Protein_Median Carbohydrate_Median                                                
+        790                6    0.5405             0.5095    7.2009  Higher Middle Lowest All Protein_Median Carbohydrate_Median                                             
+        791                6    0.5405             0.5095    7.2009  Higher Low Lowest All Protein_Median Carbohydrate_Median                                                
+        792                6    0.5405             0.5095    7.2009  Middle Low Lowest All Protein_Median Carbohydrate_Median                                                
+        793                6    0.5404             0.5094    7.2298  Higher Middle Low Lowest All Protein_Median                                                             
+        794                6    0.5404             0.5094    7.2300  Higher Middle Low Lowest All Carbohydrate_Median                                                        
+        795                6    0.5376             0.5064    7.7716  Lowest All Calories_Median Protein_Median Carbohydrate_Median percapita_all                             
+        796                6    0.5371             0.5059    7.8562  Higher All Calories_Median Protein_Median Carbohydrate_Median percapita_all                             
+        797                6    0.5367             0.5055    7.9411  Lowest All Calories_Median Fat_Median Carbohydrate_Median percapita_all                                 
+        798                6    0.5363             0.5051    8.0191  Higher All Calories_Median Fat_Median Carbohydrate_Median percapita_all                                 
+        799                6    0.5362             0.5049    8.0447  Middle All Calories_Median Protein_Median Carbohydrate_Median percapita_all                             
+        800                6    0.5360             0.5048    8.0713  Lowest Calories_Median Fat_Median Protein_Median Carbohydrate_Median percapita_all                      
+        801                6    0.5354             0.5040    8.2039  Middle All Calories_Median Fat_Median Carbohydrate_Median percapita_all                                 
+        802                6    0.5353             0.5040    8.2118  All Calories_Median Fat_Median Protein_Median Carbohydrate_Median percapita_all                         
+        803                6    0.5352             0.5039    8.2339  Low All Calories_Median Protein_Median Carbohydrate_Median percapita_all                                
+        804                6    0.5351             0.5038    8.2508  Lowest All Calories_Median Fat_Median Protein_Median percapita_all                                      
+        805                6    0.5344             0.5030    8.3908  Low All Calories_Median Fat_Median Carbohydrate_Median percapita_all                                    
+        806                6    0.5331             0.5016    8.6378  Higher All Calories_Median Fat_Median Protein_Median percapita_all                                      
+        807                6    0.5325             0.5009    8.7669  Middle All Calories_Median Fat_Median Protein_Median percapita_all                                      
+        808                6    0.5322             0.5006    8.8234  Low All Calories_Median Fat_Median Protein_Median percapita_all                                         
+        809                6    0.5292             0.4975    9.3912  Low Calories_Median Fat_Median Protein_Median Carbohydrate_Median percapita_all                         
+        810                6    0.5274             0.4955    9.7534  Higher All Fat_Median Protein_Median Carbohydrate_Median percapita_all                                  
+        811                6    0.5267             0.4948    9.8880  Higher Middle Fat_Median Protein_Median Carbohydrate_Median percapita_all                               
+        812                6    0.5267             0.4948    9.8880  Higher Low Fat_Median Protein_Median Carbohydrate_Median percapita_all                                  
+        813                6    0.5267             0.4948    9.8880  Higher Lowest Fat_Median Protein_Median Carbohydrate_Median percapita_all                               
+        814                6    0.5267             0.4948    9.8880  Middle Low Fat_Median Protein_Median Carbohydrate_Median percapita_all                                  
+        815                6    0.5267             0.4948    9.8880  Middle Lowest Fat_Median Protein_Median Carbohydrate_Median percapita_all                               
+        816                6    0.5267             0.4948    9.8880  Low Lowest Fat_Median Protein_Median Carbohydrate_Median percapita_all                                  
+        817                6    0.5266             0.4947    9.9033  Higher Middle Low Fat_Median Protein_Median Carbohydrate_Median                                         
+        818                6    0.5266             0.4947    9.9033  Higher Middle Lowest Fat_Median Protein_Median Carbohydrate_Median                                      
+        819                6    0.5266             0.4947    9.9033  Higher Low Lowest Fat_Median Protein_Median Carbohydrate_Median                                         
+        820                6    0.5266             0.4947    9.9033  Middle Low Lowest Fat_Median Protein_Median Carbohydrate_Median                                         
+        821                6    0.5261             0.4942    9.9951  Middle All Fat_Median Protein_Median Carbohydrate_Median percapita_all                                  
+        822                6    0.5253             0.4933   10.1487  Higher Middle Low Fat_Median Protein_Median percapita_all                                               
+        823                6    0.5253             0.4933   10.1487  Higher Middle Lowest Fat_Median Protein_Median percapita_all                                            
+        824                6    0.5253             0.4933   10.1487  Higher Low Lowest Fat_Median Protein_Median percapita_all                                               
+        825                6    0.5253             0.4933   10.1487  Middle Low Lowest Fat_Median Protein_Median percapita_all                                               
+        826                6    0.5253             0.4933   10.1552  Higher Middle Low Lowest Fat_Median Protein_Median                                                      
+        827                6    0.5253             0.4933   10.1579  Lowest All Calories_Median Fat_Median Protein_Median Carbohydrate_Median                                
+        828                6    0.5247             0.4927   10.2697  Higher Middle Low Protein_Median Carbohydrate_Median percapita_all                                      
+        829                6    0.5247             0.4927   10.2697  Higher Middle Lowest Protein_Median Carbohydrate_Median percapita_all                                   
+        830                6    0.5247             0.4927   10.2697  Higher Low Lowest Protein_Median Carbohydrate_Median percapita_all                                      
+        831                6    0.5247             0.4927   10.2697  Middle Low Lowest Protein_Median Carbohydrate_Median percapita_all                                      
+        832                6    0.5247             0.4927   10.2720  Higher Middle Low Lowest Protein_Median Carbohydrate_Median                                             
+        833                6    0.5241             0.4920   10.3896  Middle Calories_Median Fat_Median Protein_Median Carbohydrate_Median percapita_all                      
+        834                6    0.5240             0.4919   10.4018  Higher Middle Low Fat_Median Carbohydrate_Median percapita_all                                          
+        835                6    0.5240             0.4919   10.4018  Higher Middle Lowest Fat_Median Carbohydrate_Median percapita_all                                       
+        836                6    0.5240             0.4919   10.4018  Higher Low Lowest Fat_Median Carbohydrate_Median percapita_all                                          
+        837                6    0.5240             0.4919   10.4018  Middle Low Lowest Fat_Median Carbohydrate_Median percapita_all                                          
+        838                6    0.5240             0.4919   10.4044  Higher Middle Low Lowest Fat_Median Carbohydrate_Median                                                 
+        839                6    0.5239             0.4918   10.4203  Low All Fat_Median Protein_Median Carbohydrate_Median percapita_all                                     
+        840                6    0.5239             0.4918   10.4256  Higher Middle Low Lowest Protein_Median percapita_all                                                   
+        841                6    0.5239             0.4918   10.4353  Higher Middle Low Lowest Fat_Median percapita_all                                                       
+        842                6    0.5237             0.4916   10.4615  Lowest All Fat_Median Protein_Median Carbohydrate_Median percapita_all                                  
+        843                6    0.5236             0.4915   10.4862  Higher Middle Low Lowest Carbohydrate_Median percapita_all                                              
+        844                6    0.5220             0.4898   10.7967  Higher Calories_Median Fat_Median Protein_Median Carbohydrate_Median percapita_all                      
+        845                6    0.4973             0.4634   15.5855  Low All Calories_Median Fat_Median Protein_Median Carbohydrate_Median                                   
+        846                6    0.4620             0.4258   22.4379  Middle All Calories_Median Fat_Median Protein_Median Carbohydrate_Median                                
+        847                6    0.4448             0.4073   25.7938  Higher All Calories_Median Fat_Median Protein_Median Carbohydrate_Median                                
+        848                7    0.5621             0.5273    5.0027  Higher Middle All Calories_Median Fat_Median Protein_Median Carbohydrate_Median                         
+        849                7    0.5621             0.5273    5.0027  Higher Low All Calories_Median Fat_Median Protein_Median Carbohydrate_Median                            
+        850                7    0.5621             0.5273    5.0027  Higher Lowest All Calories_Median Fat_Median Protein_Median Carbohydrate_Median                         
+        851                7    0.5621             0.5273    5.0027  Middle Low All Calories_Median Fat_Median Protein_Median Carbohydrate_Median                            
+        852                7    0.5621             0.5273    5.0027  Middle Lowest All Calories_Median Fat_Median Protein_Median Carbohydrate_Median                         
+        853                7    0.5621             0.5273    5.0027  Low Lowest All Calories_Median Fat_Median Protein_Median Carbohydrate_Median                            
+        854                7    0.5620             0.5271    5.0405  Higher Middle All Calories_Median Protein_Median Carbohydrate_Median percapita_all                      
+        855                7    0.5620             0.5271    5.0405  Higher Low All Calories_Median Protein_Median Carbohydrate_Median percapita_all                         
+        856                7    0.5620             0.5271    5.0405  Higher Lowest All Calories_Median Protein_Median Carbohydrate_Median percapita_all                      
+        857                7    0.5620             0.5271    5.0405  Middle Low All Calories_Median Protein_Median Carbohydrate_Median percapita_all                         
+        858                7    0.5620             0.5271    5.0405  Middle Lowest All Calories_Median Protein_Median Carbohydrate_Median percapita_all                      
+        859                7    0.5620             0.5271    5.0405  Low Lowest All Calories_Median Protein_Median Carbohydrate_Median percapita_all                         
+        860                7    0.5619             0.5271    5.0425  Higher Middle Low All Calories_Median Protein_Median Carbohydrate_Median                                
+        861                7    0.5619             0.5271    5.0425  Higher Middle Lowest All Calories_Median Protein_Median Carbohydrate_Median                             
+        862                7    0.5619             0.5271    5.0425  Higher Low Lowest All Calories_Median Protein_Median Carbohydrate_Median                                
+        863                7    0.5619             0.5271    5.0425  Middle Low Lowest All Calories_Median Protein_Median Carbohydrate_Median                                
+        864                7    0.5604             0.5254    5.3420  Higher Middle All Calories_Median Fat_Median Carbohydrate_Median percapita_all                          
+        865                7    0.5604             0.5254    5.3420  Higher Low All Calories_Median Fat_Median Carbohydrate_Median percapita_all                             
+        866                7    0.5604             0.5254    5.3420  Higher Lowest All Calories_Median Fat_Median Carbohydrate_Median percapita_all                          
+        867                7    0.5604             0.5254    5.3420  Middle Low All Calories_Median Fat_Median Carbohydrate_Median percapita_all                             
+        868                7    0.5604             0.5254    5.3420  Middle Lowest All Calories_Median Fat_Median Carbohydrate_Median percapita_all                          
+        869                7    0.5604             0.5254    5.3420  Low Lowest All Calories_Median Fat_Median Carbohydrate_Median percapita_all                             
+        870                7    0.5604             0.5254    5.3435  Higher Middle Low All Calories_Median Fat_Median Carbohydrate_Median                                    
+        871                7    0.5604             0.5254    5.3435  Higher Middle Lowest All Calories_Median Fat_Median Carbohydrate_Median                                 
+        872                7    0.5604             0.5254    5.3435  Higher Low Lowest All Calories_Median Fat_Median Carbohydrate_Median                                    
+        873                7    0.5604             0.5254    5.3435  Middle Low Lowest All Calories_Median Fat_Median Carbohydrate_Median                                    
+        874                7    0.5584             0.5233    5.7224  Higher Middle Low All Calories_Median Carbohydrate_Median percapita_all                                 
+        875                7    0.5584             0.5233    5.7224  Higher Middle Lowest All Calories_Median Carbohydrate_Median percapita_all                              
+        876                7    0.5584             0.5233    5.7224  Higher Low Lowest All Calories_Median Carbohydrate_Median percapita_all                                 
+        877                7    0.5584             0.5233    5.7224  Middle Low Lowest All Calories_Median Carbohydrate_Median percapita_all                                 
+        878                7    0.5584             0.5233    5.7224  Higher Middle Low Lowest All Calories_Median Carbohydrate_Median                                        
+        879                7    0.5568             0.5216    6.0365  Higher Middle All Calories_Median Fat_Median Protein_Median percapita_all                               
+        880                7    0.5568             0.5216    6.0365  Higher Low All Calories_Median Fat_Median Protein_Median percapita_all                                  
+        881                7    0.5568             0.5216    6.0365  Higher Lowest All Calories_Median Fat_Median Protein_Median percapita_all                               
+        882                7    0.5568             0.5216    6.0365  Middle Low All Calories_Median Fat_Median Protein_Median percapita_all                                  
+        883                7    0.5568             0.5216    6.0365  Middle Lowest All Calories_Median Fat_Median Protein_Median percapita_all                               
+        884                7    0.5568             0.5216    6.0365  Low Lowest All Calories_Median Fat_Median Protein_Median percapita_all                                  
+        885                7    0.5568             0.5215    6.0415  Higher Middle Low All Calories_Median Fat_Median percapita_all                                          
+        886                7    0.5568             0.5215    6.0415  Higher Middle Lowest All Calories_Median Fat_Median percapita_all                                       
+        887                7    0.5568             0.5215    6.0415  Higher Low Lowest All Calories_Median Fat_Median percapita_all                                          
+        888                7    0.5568             0.5215    6.0415  Middle Low Lowest All Calories_Median Fat_Median percapita_all                                          
+        889                7    0.5568             0.5215    6.0419  Higher Middle Low All Calories_Median Fat_Median Protein_Median                                         
+        890                7    0.5568             0.5215    6.0419  Higher Middle Lowest All Calories_Median Fat_Median Protein_Median                                      
+        891                7    0.5568             0.5215    6.0419  Higher Low Lowest All Calories_Median Fat_Median Protein_Median                                         
+        892                7    0.5568             0.5215    6.0419  Middle Low Lowest All Calories_Median Fat_Median Protein_Median                                         
+        893                7    0.5568             0.5215    6.0475  Higher Middle Low Lowest All Calories_Median Fat_Median                                                 
+        894                7    0.5556             0.5202    6.2790  Higher Middle Low All Calories_Median Protein_Median percapita_all                                      
+        895                7    0.5556             0.5202    6.2790  Higher Middle Lowest All Calories_Median Protein_Median percapita_all                                   
+        896                7    0.5556             0.5202    6.2790  Higher Low Lowest All Calories_Median Protein_Median percapita_all                                      
+        897                7    0.5556             0.5202    6.2790  Middle Low Lowest All Calories_Median Protein_Median percapita_all                                      
+        898                7    0.5556             0.5202    6.2823  Higher Middle Low Lowest All Calories_Median Protein_Median                                             
+        899                7    0.5554             0.5200    6.3196  Higher Middle Low Lowest All Calories_Median percapita_all                                              
+        900                7    0.5511             0.5154    7.1383  Higher Middle Calories_Median Fat_Median Protein_Median Carbohydrate_Median percapita_all               
+        901                7    0.5511             0.5154    7.1383  Higher Low Calories_Median Fat_Median Protein_Median Carbohydrate_Median percapita_all                  
+        902                7    0.5511             0.5154    7.1383  Higher Lowest Calories_Median Fat_Median Protein_Median Carbohydrate_Median percapita_all               
+        903                7    0.5511             0.5154    7.1383  Middle Low Calories_Median Fat_Median Protein_Median Carbohydrate_Median percapita_all                  
+        904                7    0.5511             0.5154    7.1383  Middle Lowest Calories_Median Fat_Median Protein_Median Carbohydrate_Median percapita_all               
+        905                7    0.5511             0.5154    7.1383  Low Lowest Calories_Median Fat_Median Protein_Median Carbohydrate_Median percapita_all                  
+        906                7    0.5511             0.5154    7.1492  Higher Middle Low Calories_Median Protein_Median Carbohydrate_Median percapita_all                      
+        907                7    0.5511             0.5154    7.1492  Higher Middle Lowest Calories_Median Protein_Median Carbohydrate_Median percapita_all                   
+        908                7    0.5511             0.5154    7.1492  Higher Low Lowest Calories_Median Protein_Median Carbohydrate_Median percapita_all                      
+        909                7    0.5511             0.5154    7.1492  Middle Low Lowest Calories_Median Protein_Median Carbohydrate_Median percapita_all                      
+        910                7    0.5496             0.5138    7.4328  Higher Middle Low Calories_Median Fat_Median Carbohydrate_Median percapita_all                          
+        911                7    0.5496             0.5138    7.4328  Higher Middle Lowest Calories_Median Fat_Median Carbohydrate_Median percapita_all                       
+        912                7    0.5496             0.5138    7.4328  Higher Low Lowest Calories_Median Fat_Median Carbohydrate_Median percapita_all                          
+        913                7    0.5496             0.5138    7.4328  Middle Low Lowest Calories_Median Fat_Median Carbohydrate_Median percapita_all                          
+        914                7    0.5492             0.5133    7.5221  Higher Middle Low Calories_Median Fat_Median Protein_Median Carbohydrate_Median                         
+        915                7    0.5492             0.5133    7.5221  Higher Middle Lowest Calories_Median Fat_Median Protein_Median Carbohydrate_Median                      
+        916                7    0.5492             0.5133    7.5221  Higher Low Lowest Calories_Median Fat_Median Protein_Median Carbohydrate_Median                         
+        917                7    0.5492             0.5133    7.5221  Middle Low Lowest Calories_Median Fat_Median Protein_Median Carbohydrate_Median                         
+        918                7    0.5492             0.5133    7.5263  Higher Middle Low Lowest Calories_Median Protein_Median Carbohydrate_Median                             
+        919                7    0.5485             0.5125    7.6612  Higher Middle Low Lowest Calories_Median Carbohydrate_Median percapita_all                              
+        920                7    0.5483             0.5123    7.6972  Higher Middle Low Calories_Median Fat_Median Protein_Median percapita_all                               
+        921                7    0.5483             0.5123    7.6972  Higher Middle Lowest Calories_Median Fat_Median Protein_Median percapita_all                            
+        922                7    0.5483             0.5123    7.6972  Higher Low Lowest Calories_Median Fat_Median Protein_Median percapita_all                               
+        923                7    0.5483             0.5123    7.6972  Middle Low Lowest Calories_Median Fat_Median Protein_Median percapita_all                               
+        924                7    0.5482             0.5123    7.7049  Higher Middle Low Lowest Calories_Median Fat_Median percapita_all                                       
+        925                7    0.5478             0.5118    7.7928  Higher Middle Low Lowest Calories_Median Fat_Median Carbohydrate_Median                                 
+        926                7    0.5477             0.5117    7.8083  Higher Middle Low Lowest Calories_Median Protein_Median percapita_all                                   
+        927                7    0.5465             0.5105    8.0339  Higher Middle Low Lowest Calories_Median Fat_Median Protein_Median                                      
+        928                7    0.5444             0.5081    8.4537  Higher Middle All Fat_Median Protein_Median Carbohydrate_Median percapita_all                           
+        929                7    0.5444             0.5081    8.4537  Higher Low All Fat_Median Protein_Median Carbohydrate_Median percapita_all                              
+        930                7    0.5444             0.5081    8.4537  Higher Lowest All Fat_Median Protein_Median Carbohydrate_Median percapita_all                           
+        931                7    0.5444             0.5081    8.4537  Middle Low All Fat_Median Protein_Median Carbohydrate_Median percapita_all                              
+        932                7    0.5444             0.5081    8.4537  Middle Lowest All Fat_Median Protein_Median Carbohydrate_Median percapita_all                           
+        933                7    0.5444             0.5081    8.4537  Low Lowest All Fat_Median Protein_Median Carbohydrate_Median percapita_all                              
+        934                7    0.5443             0.5080    8.4728  Higher Middle Low All Fat_Median Protein_Median percapita_all                                           
+        935                7    0.5443             0.5080    8.4728  Higher Middle Lowest All Fat_Median Protein_Median percapita_all                                        
+        936                7    0.5443             0.5080    8.4728  Higher Low Lowest All Fat_Median Protein_Median percapita_all                                           
+        937                7    0.5443             0.5080    8.4728  Middle Low Lowest All Fat_Median Protein_Median percapita_all                                           
+        938                7    0.5434             0.5071    8.6375  Higher Middle Low All Fat_Median Carbohydrate_Median percapita_all                                      
+        939                7    0.5434             0.5071    8.6375  Higher Middle Lowest All Fat_Median Carbohydrate_Median percapita_all                                   
+        940                7    0.5434             0.5071    8.6375  Higher Low Lowest All Fat_Median Carbohydrate_Median percapita_all                                      
+        941                7    0.5434             0.5071    8.6375  Middle Low Lowest All Fat_Median Carbohydrate_Median percapita_all                                      
+        942                7    0.5432             0.5068    8.6886  Higher Middle Low All Fat_Median Protein_Median Carbohydrate_Median                                     
+        943                7    0.5432             0.5068    8.6886  Higher Middle Lowest All Fat_Median Protein_Median Carbohydrate_Median                                  
+        944                7    0.5432             0.5068    8.6886  Higher Low Lowest All Fat_Median Protein_Median Carbohydrate_Median                                     
+        945                7    0.5432             0.5068    8.6886  Middle Low Lowest All Fat_Median Protein_Median Carbohydrate_Median                                     
+        946                7    0.5432             0.5068    8.6910  Higher Middle Low Lowest All Fat_Median Protein_Median                                                  
+        947                7    0.5426             0.5062    8.8074  Higher Middle Low Lowest All Fat_Median percapita_all                                                   
+        948                7    0.5421             0.5057    8.8874  Higher Middle Low All Protein_Median Carbohydrate_Median percapita_all                                  
+        949                7    0.5421             0.5057    8.8874  Higher Middle Lowest All Protein_Median Carbohydrate_Median percapita_all                               
+        950                7    0.5421             0.5057    8.8874  Higher Low Lowest All Protein_Median Carbohydrate_Median percapita_all                                  
+        951                7    0.5421             0.5057    8.8874  Middle Low Lowest All Protein_Median Carbohydrate_Median percapita_all                                  
+        952                7    0.5421             0.5056    8.8998  Higher Middle Low Lowest All Carbohydrate_Median percapita_all                                          
+        953                7    0.5419             0.5054    8.9424  Higher Middle Low Lowest All Fat_Median Carbohydrate_Median                                             
+        954                7    0.5418             0.5053    8.9560  Higher Middle Low Lowest All Protein_Median percapita_all                                               
+        955                7    0.5405             0.5040    9.2009  Higher Middle Low Lowest All Protein_Median Carbohydrate_Median                                         
+        956                7    0.5377             0.5009    9.7549  Lowest All Calories_Median Fat_Median Protein_Median Carbohydrate_Median percapita_all                  
+        957                7    0.5373             0.5005    9.8225  Higher All Calories_Median Fat_Median Protein_Median Carbohydrate_Median percapita_all                  
+        958                7    0.5363             0.4995   10.0142  Middle All Calories_Median Fat_Median Protein_Median Carbohydrate_Median percapita_all                  
+        959                7    0.5353             0.4984   10.2108  Low All Calories_Median Fat_Median Protein_Median Carbohydrate_Median percapita_all                     
+        960                7    0.5267             0.4890   11.8880  Higher Middle Low Fat_Median Protein_Median Carbohydrate_Median percapita_all                           
+        961                7    0.5267             0.4890   11.8880  Higher Middle Lowest Fat_Median Protein_Median Carbohydrate_Median percapita_all                        
+        962                7    0.5267             0.4890   11.8880  Higher Low Lowest Fat_Median Protein_Median Carbohydrate_Median percapita_all                           
+        963                7    0.5267             0.4890   11.8880  Middle Low Lowest Fat_Median Protein_Median Carbohydrate_Median percapita_all                           
+        964                7    0.5266             0.4889   11.9033  Higher Middle Low Lowest Fat_Median Protein_Median Carbohydrate_Median                                  
+        965                7    0.5253             0.4876   12.1487  Higher Middle Low Lowest Fat_Median Protein_Median percapita_all                                        
+        966                7    0.5247             0.4869   12.2697  Higher Middle Low Lowest Protein_Median Carbohydrate_Median percapita_all                               
+        967                7    0.5240             0.4862   12.4018  Higher Middle Low Lowest Fat_Median Carbohydrate_Median percapita_all                                   
+        968                8    0.5622             0.5219    7.0000  Higher Middle All Calories_Median Fat_Median Protein_Median Carbohydrate_Median percapita_all           
+        969                8    0.5622             0.5219    7.0000  Higher Low All Calories_Median Fat_Median Protein_Median Carbohydrate_Median percapita_all              
+        970                8    0.5622             0.5219    7.0000  Higher Lowest All Calories_Median Fat_Median Protein_Median Carbohydrate_Median percapita_all           
+        971                8    0.5622             0.5219    7.0000  Middle Low All Calories_Median Fat_Median Protein_Median Carbohydrate_Median percapita_all              
+        972                8    0.5622             0.5219    7.0000  Middle Lowest All Calories_Median Fat_Median Protein_Median Carbohydrate_Median percapita_all           
+        973                8    0.5622             0.5219    7.0000  Low Lowest All Calories_Median Fat_Median Protein_Median Carbohydrate_Median percapita_all              
+        974                8    0.5621             0.5219    7.0027  Higher Middle Low All Calories_Median Fat_Median Protein_Median Carbohydrate_Median                     
+        975                8    0.5621             0.5219    7.0027  Higher Middle Lowest All Calories_Median Fat_Median Protein_Median Carbohydrate_Median                  
+        976                8    0.5621             0.5219    7.0027  Higher Low Lowest All Calories_Median Fat_Median Protein_Median Carbohydrate_Median                     
+        977                8    0.5621             0.5219    7.0027  Middle Low Lowest All Calories_Median Fat_Median Protein_Median Carbohydrate_Median                     
+        978                8    0.5620             0.5217    7.0405  Higher Middle Low All Calories_Median Protein_Median Carbohydrate_Median percapita_all                  
+        979                8    0.5620             0.5217    7.0405  Higher Middle Lowest All Calories_Median Protein_Median Carbohydrate_Median percapita_all               
+        980                8    0.5620             0.5217    7.0405  Higher Low Lowest All Calories_Median Protein_Median Carbohydrate_Median percapita_all                  
+        981                8    0.5620             0.5217    7.0405  Middle Low Lowest All Calories_Median Protein_Median Carbohydrate_Median percapita_all                  
+        982                8    0.5619             0.5217    7.0425  Higher Middle Low Lowest All Calories_Median Protein_Median Carbohydrate_Median                         
+        983                8    0.5604             0.5200    7.3420  Higher Middle Low All Calories_Median Fat_Median Carbohydrate_Median percapita_all                      
+        984                8    0.5604             0.5200    7.3420  Higher Middle Lowest All Calories_Median Fat_Median Carbohydrate_Median percapita_all                   
+        985                8    0.5604             0.5200    7.3420  Higher Low Lowest All Calories_Median Fat_Median Carbohydrate_Median percapita_all                      
+        986                8    0.5604             0.5200    7.3420  Middle Low Lowest All Calories_Median Fat_Median Carbohydrate_Median percapita_all                      
+        987                8    0.5604             0.5200    7.3435  Higher Middle Low Lowest All Calories_Median Fat_Median Carbohydrate_Median                             
+        988                8    0.5584             0.5178    7.7224  Higher Middle Low Lowest All Calories_Median Carbohydrate_Median percapita_all                          
+        989                8    0.5568             0.5161    8.0365  Higher Middle Low All Calories_Median Fat_Median Protein_Median percapita_all                           
+        990                8    0.5568             0.5161    8.0365  Higher Middle Lowest All Calories_Median Fat_Median Protein_Median percapita_all                        
+        991                8    0.5568             0.5161    8.0365  Higher Low Lowest All Calories_Median Fat_Median Protein_Median percapita_all                           
+        992                8    0.5568             0.5161    8.0365  Middle Low Lowest All Calories_Median Fat_Median Protein_Median percapita_all                           
+        993                8    0.5568             0.5160    8.0415  Higher Middle Low Lowest All Calories_Median Fat_Median percapita_all                                   
+        994                8    0.5568             0.5160    8.0419  Higher Middle Low Lowest All Calories_Median Fat_Median Protein_Median                                  
+        995                8    0.5556             0.5147    8.2790  Higher Middle Low Lowest All Calories_Median Protein_Median percapita_all                               
+        996                8    0.5511             0.5099    9.1383  Higher Middle Low Calories_Median Fat_Median Protein_Median Carbohydrate_Median percapita_all           
+        997                8    0.5511             0.5099    9.1383  Higher Middle Lowest Calories_Median Fat_Median Protein_Median Carbohydrate_Median percapita_all        
+        998                8    0.5511             0.5099    9.1383  Higher Low Lowest Calories_Median Fat_Median Protein_Median Carbohydrate_Median percapita_all           
+        999                8    0.5511             0.5099    9.1383  Middle Low Lowest Calories_Median Fat_Median Protein_Median Carbohydrate_Median percapita_all           
+       1000                8    0.5511             0.5098    9.1492  Higher Middle Low Lowest Calories_Median Protein_Median Carbohydrate_Median percapita_all               
+       1001                8    0.5496             0.5082    9.4328  Higher Middle Low Lowest Calories_Median Fat_Median Carbohydrate_Median percapita_all                   
+       1002                8    0.5492             0.5077    9.5221  Higher Middle Low Lowest Calories_Median Fat_Median Protein_Median Carbohydrate_Median                  
+       1003                8    0.5483             0.5067    9.6972  Higher Middle Low Lowest Calories_Median Fat_Median Protein_Median percapita_all                        
+       1004                8    0.5444             0.5025   10.4537  Higher Middle Low All Fat_Median Protein_Median Carbohydrate_Median percapita_all                       
+       1005                8    0.5444             0.5025   10.4537  Higher Middle Lowest All Fat_Median Protein_Median Carbohydrate_Median percapita_all                    
+       1006                8    0.5444             0.5025   10.4537  Higher Low Lowest All Fat_Median Protein_Median Carbohydrate_Median percapita_all                       
+       1007                8    0.5444             0.5025   10.4537  Middle Low Lowest All Fat_Median Protein_Median Carbohydrate_Median percapita_all                       
+       1008                8    0.5443             0.5024   10.4728  Higher Middle Low Lowest All Fat_Median Protein_Median percapita_all                                    
+       1009                8    0.5434             0.5014   10.6375  Higher Middle Low Lowest All Fat_Median Carbohydrate_Median percapita_all                               
+       1010                8    0.5432             0.5012   10.6886  Higher Middle Low Lowest All Fat_Median Protein_Median Carbohydrate_Median                              
+       1011                8    0.5421             0.5000   10.8874  Higher Middle Low Lowest All Protein_Median Carbohydrate_Median percapita_all                           
+       1012                8    0.5267             0.4832   13.8880  Higher Middle Low Lowest Fat_Median Protein_Median Carbohydrate_Median percapita_all                    
+       1013                9    0.5622             0.5163    9.0000  Higher Middle Low All Calories_Median Fat_Median Protein_Median Carbohydrate_Median percapita_all       
+       1014                9    0.5622             0.5163    9.0000  Higher Middle Lowest All Calories_Median Fat_Median Protein_Median Carbohydrate_Median percapita_all    
+       1015                9    0.5622             0.5163    9.0000  Higher Low Lowest All Calories_Median Fat_Median Protein_Median Carbohydrate_Median percapita_all       
+       1016                9    0.5622             0.5163    9.0000  Middle Low Lowest All Calories_Median Fat_Median Protein_Median Carbohydrate_Median percapita_all       
+       1017                9    0.5621             0.5163    9.0027  Higher Middle Low Lowest All Calories_Median Fat_Median Protein_Median Carbohydrate_Median              
+       1018                9    0.5620             0.5161    9.0405  Higher Middle Low Lowest All Calories_Median Protein_Median Carbohydrate_Median percapita_all           
+       1019                9    0.5604             0.5144    9.3420  Higher Middle Low Lowest All Calories_Median Fat_Median Carbohydrate_Median percapita_all               
+       1020                9    0.5568             0.5104   10.0365  Higher Middle Low Lowest All Calories_Median Fat_Median Protein_Median percapita_all                    
+       1021                9    0.5511             0.5042   11.1383  Higher Middle Low Lowest Calories_Median Fat_Median Protein_Median Carbohydrate_Median percapita_all    
+       1022                9    0.5444             0.4967   12.4537  Higher Middle Low Lowest All Fat_Median Protein_Median Carbohydrate_Median percapita_all                
+       1023               10    0.5622             0.5107   11.0000  Higher Middle Low Lowest All Calories_Median Fat_Median Protein_Median Carbohydrate_Median percapita_all
+

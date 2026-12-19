@@ -1,0 +1,39 @@
+                                       Models Selected by Best Subsets Selection                                       1
+                                                                                 11:14 Saturday, December 19, 2026
+
+                                                 The LOGISTIC Procedure
+                                                   Model Information                   
+
+                                Data Set                   WORK.TRAIN_IMPUTED_SWOE_DIAB
+                                Response Variable          diabetes_bin                
+                                Number of Response Levels  2                           
+                                Model                      binary logit                
+                                Optimization Technique     Fisher's scoring            
+
+                                         Number of Observations Read        48
+                                         Number of Observations Used        48
+
+                                                    Response Profile              
+                                        Probability modeled is diabetes_bin='1'   
+
+                                      Ordered Value  diabetes_bin  Total Frequency
+                                      -------------  ------------  ---------------
+                                                  1  0                          19
+                                                  2  1                          29
+
+                                                                                           Regression Models Selected by Score Criterion                                                                                            
+
+Number of Variables  Score Chi-Square  Variables Included in Model                                                                                                                                                                  
+-------------------  ----------------  ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+                  1            6.4733  cat_swoe                                                                                                                                                                                     
+                  2            6.8942  cat_swoe percapita_all*Carboh                                                                                                                                                                
+                  3           10.5618  Carbohydrate_Median percapita_all*Carboh percapita_all*cat_sw                                                                                                                                
+                  4           13.4898  percapita_all Carbohydrate_Median percapita_all*Carboh percapita_all*cat_sw                                                                                                                  
+                  5           13.7039  percapita_all Carbohydrate_Median percapita_all*Calori percapita_all*Carboh percapita_all*cat_sw                                                                                             
+                  6           13.9134  percapita_all Carbohydrate_Median cat_swoe percapita_all*Calori percapita_all*Carboh percapita_all*cat_sw                                                                                    
+                  7           14.0797  percapita_all Calories_Median Carbohydrate_Median cat_swoe percapita_all*Calori percapita_all*Carboh percapita_all*cat_sw                                                                    
+                  8           14.4917  percapita_all Calories_Median Protein_Median Carbohydrate_Median percapita_all*Calori percapita_all*Protei percapita_all*Carboh percapita_all*cat_sw                                         
+                  9           14.5022  percapita_all Calories_Median Protein_Median Carbohydrate_Median cat_swoe percapita_all*Calori percapita_all*Protei percapita_all*Carboh percapita_all*cat_sw                                
+                 10           14.5760  percapita_all Calories_Median Fat_Median Protein_Median Carbohydrate_Median cat_swoe percapita_all*Calori percapita_all*Fat_Me percapita_all*Protei percapita_all*Carboh                     
+                 11           14.6173  percapita_all Calories_Median Fat_Median Protein_Median Carbohydrate_Median cat_swoe percapita_all*Calori percapita_all*Fat_Me percapita_all*Protei percapita_all*Carboh percapita_all*cat_sw
+

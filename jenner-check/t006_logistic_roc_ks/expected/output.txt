@@ -1,0 +1,81 @@
+                                                   The Jenner System             11:15 Saturday, December 19, 2026     1
+
+                                                                      Fit Statistics for SCORE Data                                                                      
+
+Data Set                      Total Frequency  Log Likelihood  Error Rate       AIC      AICC       BIC        SC  R-Square  Max-Rescaled R-Square       AUC  Brier Score
+----------------------------  ---------------  --------------  ----------  --------  --------  --------  --------  --------  ---------------------  --------  -----------
+WORK.TRAIN_IMPUTED_SWOE_DIAB               48        -40.3044      0.5625   88.6089   89.5391   96.0937   96.0937  0.200287               0.235394  0.747731     0.307508
+
+
+                                             Statistics in the ROC Data Set      11:15 Saturday, December 19, 2026     2
+
+                                         Obs     _PROB_    _SENSIT_    _1MSPEC_
+
+                                           1    0.64729     0.03448    0.000000
+                                           2    0.58936     0.03448    0.052632
+                                           3    0.52884     0.06897    0.052632
+                                           4    0.51351     0.10345    0.052632
+                                           5    0.46747     0.13793    0.052632
+                                           6    0.43651     0.17241    0.052632
+                                           7    0.42941     0.20690    0.052632
+                                           8    0.42234     0.24138    0.052632
+                                           9    0.41530     0.27586    0.052632
+                                          10    0.41109     0.31034    0.052632
+
+
+                                       K-S Statistic for the Validation Data Set                                       3
+                                                                                 11:15 Saturday, December 19, 2026
+
+                                                 The NPAR1WAY Procedure
+                       Kolmogorov-Smirnov Test for Variable Predicted Probability: diabetes_bin=1
+                                        Classified by Variable diabetes_bin                  
+
+                       diabetes_bin         N  EDF at Maximum  Deviation from Mean at Maximum
+                       ------------  --------  --------------  ------------------------------
+                       1                   29        0.137931                       -0.940083
+                       0                   19        0.578947                        1.161417
+                       Total               48        0.312500                                
+
+                            Maximum Deviation Occurred at Observation 7
+                            Value of Predicted Probability: diabetes_bin=1 at Maximum = 0.2
+
+                                    Kolmogorov-Smirnov Two-Sample Test (Asymptotic)
+
+                                    Statistic     Value
+                                    ---------  --------
+                                    KS         0.215670
+                                    D          0.441016
+                                    KSa        1.494204
+                                    Pr > KSa     0.0230
+
+                        Cramer-von Mises Test for Variable Predicted Probability: diabetes_bin=1
+                               Classified by Variable diabetes_bin        
+
+                        diabetes_bin         N  Summed Deviation from Mean
+                        ------------  --------  --------------------------
+                        1                   29                    0.348901
+                        0                   19                    0.532533
+
+                                        Cramer-von Mises Statistics (Asymptotic)
+
+                                        Statistic     Value
+                                        ---------  --------
+                                        CM         0.018363
+                                        CMa        0.881434
+
+                             Kuiper Test for Variable Predicted Probability: diabetes_bin=1
+                                 Classified by Variable diabetes_bin    
+
+                             diabetes_bin         N  Deviation from Mean
+                             ------------  --------  -------------------
+                             1                   29             0.018149
+                             0                   19             0.441016
+
+                                          Kuiper Two-Sample Test (Asymptotic)
+
+                                          Statistic     Value
+                                          ---------  --------
+                                          K          0.459165
+                                          Ka         1.555694
+                                          Pr > Ka      0.1372
+

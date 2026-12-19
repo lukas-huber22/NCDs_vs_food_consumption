@@ -1,0 +1,7 @@
+{
+  "bundle": "t006_logistic_roc_ks",
+  "source_file": "Measuring Model Performance.sas",
+  "source_blob_sha": "6dda86cf62588c68927a80532e6c6f52f9a3f468",
+  "source_commit": "1344da2fd230b0525d3787b6f6fe46a5c490443b",
+  "notes": "Steps Two and Three: PROC LOGISTIC with SCORE / OUTROC / FITSTAT, the lift/ROC bookkeeping data step, SGPLOT lift series and PROC NPAR1WAY EDF K-S statistic, preceded by Step Three of Predictive Modeling.sas to build the SWOE-encoded training table. Stand-in: generated consumpfoodhealth table and mod-based train split."
+}

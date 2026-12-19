@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-19T11:30:00Z",
+  "_captured_run_id": "r_464edf73d34240eabce8c6c1c8564903",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set CAPSTONE.CONSUMPFOODHEALTH has 96 observations and 18 variables.",
+    "NOTE: The data set WORK.DIAB_COUNTS has 9 observations and 4 variables.",
+    "NOTE: PROCEDURE LOGISTIC used (Total process time):"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

@@ -1,0 +1,92 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* Stand-in input for this bundle: the repo's consumpfoodhealth table is built
+4             from CSV folders outside the repo (see Food_Data_Categorize.sas), so a small
+5             table with the same column names is generated here. */
+6          %let caps=.;
+7          libname capstone "&caps";
+NOTE: Libref CAPSTONE was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_e8502b4f51be474da7e513aa3fd0698a
+8
+9          data capstone.consumpfoodhealth;
+10         	length Country $20 Sector $60;
+11         	do c=1 to 8;
+12         		do s=1 to 12;
+13         			cat=mod(c*5+s*3, 9) + 1;
+14         			Country=cats('Country', c);
+15         			Sector=cats('Sector', cat);
+16         			Higher=40 + 7*c + 3*s;
+17         			Middle=25 + 5*c + 2*s;
+18         			Low=12 + 3*c + s;
+19         			Lowest=5 + 2*c + s/2;
+20         			All=20 + 4*c + 2*s + mod(c*s, 7);
+21         			population=1000000*(c+2);
+22         			Calories_Median=80 + 22*mod(cat*7, 23);
+23         			Fat_Median=1 + mod(cat*5, 11) + s/10;
+24         			Protein_Median=2 + mod(cat*3, 13) + c/10;
+25         			Carbohydrate_Median=5 + mod(cat*11, 29);
+26         			percapita_all=(All*1000000)/population;
+27         			z=sin(c*12.9898 + s*78.233 + c*s*3.7);
+28         			percapita_diabetes=0.00025 + 0.00012*z + 0.00001*(mod(cat,3)-1);
+29         			percapita_neoplasms=0.0006 + 0.0002*mod(c+s,5);
+30         			percapita_cardio=0.0015 + 0.0004*mod(c*s,5);
+31         			percapita_pulmonary=0.0002 + 0.0001*mod(c+2*s,5);
+32         			Diabetes_mellitus=round(percapita_diabetes*population);
+33         			Malignant_neoplasms=round(percapita_neoplasms*population);
+34         			Cardiovascular_diseases=round(percapita_cardio*population);
+35         			Chronic_obstructive_pulmonary=round(percapita_pulmonary*population);
+36         			output;
+37         		end;
+38         	end;
+39         	drop c s z;
+40         run;
+
+NOTE: The data set CAPSTONE.CONSUMPFOODHEALTH has 96 observations and 22 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+41
+42         %let interval =  Higher Middle Low Lowest All Calories_Median
+43         	Fat_Median Protein_Median Carbohydrate_Median percapita_all;
+44
+45         proc glm data=capstone.consumpfoodhealth plots=diagnostics;
+46         	model diabetes_mellitus=all;
+47         	title "One-Way ANOVA with Consumption as Predictor";
+48         run;
+49
+50         proc reg data=capstone.consumpfoodhealth;
+NOTE: PROCEDURE GLM used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+51         	model diabetes_mellitus=all;
+52         	title "Simple Regression with Consumption as Regressor";
+53         run;
+54         proc glmselect data=capstone.consumpfoodhealth plots=all;
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+55         	model diabetes_mellitus = &interval/ selection=stepwise select=BIC;
+56         	title "BIC STEPWISE Selection with Diabetes";
+57         run;
+NOTE: PROCEDURE GLMSELECT used (Total process time):
+      real time           0.37 seconds
+      cpu time            0.35 seconds
+      
+
+58         proc reg data=capstone.consumpfoodhealth plots(only)=(rsquare adjrsq cp);
+59         	model diabetes_mellitus = &interval / selection=rsquare adjrsq cp;
+60         	title "All Possible Model Selection for Diabetes";
+61         run;
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.06 seconds
+      cpu time            0.06 seconds
+      
+

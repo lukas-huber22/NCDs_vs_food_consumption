@@ -1,0 +1,251 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* Stand-in input for this bundle: the repo's consumpfoodhealth table is built
+4             from CSV folders outside the repo (see Food_Data_Categorize.sas), so a small
+5             table with the same column names is generated here. */
+6          %let caps=.;
+7          libname capstone "&caps";
+NOTE: Libref CAPSTONE was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_26680d6be8f24331807554d2ce3b7bb3
+8
+9          data capstone.consumpfoodhealth;
+10         	length Country $20 Sector $60;
+11         	do c=1 to 8;
+12         		do s=1 to 12;
+13         			cat=mod(c*5+s*3, 9) + 1;
+14         			Country=cats('Country', c);
+15         			Sector=cats('Sector', cat);
+16         			Higher=40 + 7*c + 3*s;
+17         			Middle=25 + 5*c + 2*s;
+18         			Low=12 + 3*c + s;
+19         			Lowest=5 + 2*c + s/2;
+20         			All=20 + 4*c + 2*s + mod(c*s, 7);
+21         			population=1000000*(c+2);
+22         			Calories_Median=80 + 22*mod(cat*7, 23);
+23         			Fat_Median=1 + mod(cat*5, 11) + s/10;
+24         			Protein_Median=2 + mod(cat*3, 13) + c/10;
+25         			Carbohydrate_Median=5 + mod(cat*11, 29);
+26         			percapita_all=(All*1000000)/population;
+27         			z=sin(c*12.9898 + s*78.233 + c*s*3.7);
+28         			percapita_diabetes=0.00025 + 0.00012*z + 0.00001*(mod(cat,3)-1);
+29         			percapita_neoplasms=0.0006 + 0.0002*mod(c+s,5);
+30         			percapita_cardio=0.0015 + 0.0004*mod(c*s,5);
+31         			percapita_pulmonary=0.0002 + 0.0001*mod(c+2*s,5);
+32         			output;
+33         		end;
+34         	end;
+35         	drop c s z;
+36         run;
+
+NOTE: The data set CAPSTONE.CONSUMPFOODHEALTH has 96 observations and 18 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+37
+38         /* Stand-in for Step One: the repo's diabetes_bin definition, then every second row is "train" */
+39         data capstone.consumpfoodhealth;
+40         	set capstone.consumpfoodhealth;
+41         	if percapita_diabetes >= 	2.52795E-04 then diabetes_bin = 1;
+42         	else diabetes_bin =0;
+43         run;
+
+NOTE: There were 96 observations read from the data set CAPSTONE.CONSUMPFOODHEALTH.
+NOTE: The data set CAPSTONE.CONSUMPFOODHEALTH has 96 observations and 19 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+44         data capstone.diabetes_train;
+45         	set capstone.consumpfoodhealth;
+46         	if mod(_n_,2)=1;
+47         run;
+
+NOTE: There were 96 observations read from the data set CAPSTONE.CONSUMPFOODHEALTH.
+NOTE: The data set CAPSTONE.DIABETES_TRAIN has 48 observations and 19 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+48
+49         /* Step Three: Computing Smoothed Weight of Evidence */
+50
+51         %global rho1;
+52         proc sql noprint;
+53         	select mean(diabetes_bin) into :rho1
+54         	from capstone.diabetes_train;
+55         run;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+56
+57         proc means data=capstone.diabetes_train sum nway noprint;
+58         	class cat;
+59         	var diabetes_bin;
+60         	output out=work.diab_counts sum=events;
+61         run;
+NOTE: There were 48 observations read from the data set CAPSTONE.DIABETES_TRAIN.
+NOTE: The data set WORK.DIAB_COUNTS has 9 observations and 4 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+62
+63         filename brswoe "./diab_brswoe.sas";
+64
+65         data _null_;
+66         	file brswoe;
+67         	set work.diab_counts end=last;
+68         	logit=log((events + &rho1*24)/(_FREQ_ - events + (1-&rho1)*24));
+69         	if _n_=1 then put "select (cat);" ;
+70         	put " when ('" cat +(-1)"') cat_swoe = " logit ";";
+71         	if last then do;
+72         	logit = log(&rho1/(1-&rho1));
+73         	put " otherwise cat_swoe = " logit ";" / "end;";
+74         	end;
+75         run;
+NOTE: Writing to fileref brswoe (/tmp/work/r_26680d6be8f24331807554d2ce3b7bb3/diab_brswoe.sas)
+
+NOTE: There were 9 observations read from the data set WORK.DIAB_COUNTS.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+76
+77         data work.train_imputed_swoe_diab;
+78         	set capstone.diabetes_train;
+79         	%include brswoe /source2;
+NOTE: %INCLUDE (level 1) file brswoe is file ././diab_brswoe.sas.
+80        +select (cat);
+81        + when ('1') cat_swoe = 0.5108268428 ;
+82        + when ('2') cat_swoe = 0.4754248248 ;
+83        + when ('3') cat_swoe = 0.2006717729 ;
+84        + when ('4') cat_swoe = 0.5108268428 ;
+85        + when ('5') cat_swoe = 0.3364733338 ;
+86        + when ('6') cat_swoe = 0.4754248248 ;
+87        + when ('7') cat_swoe = 0.5108268428 ;
+88        + when ('8') cat_swoe = 0.2006717729 ;
+89        + when ('9') cat_swoe = 0.6190403806 ;
+90        + otherwise cat_swoe = 0.4228582446 ;
+91        +end;
+NOTE: %INCLUDE (level 1) ending.
+92         run;
+NOTE: Character values have been converted to numeric values at the places given by: (Line):(Column).
+      81:8   82:8   83:8   84:8   85:8   86:8   87:8   88:8   89:8
+
+NOTE: There were 48 observations read from the data set CAPSTONE.DIABETES_TRAIN.
+NOTE: The data set WORK.TRAIN_IMPUTED_SWOE_DIAB has 48 observations and 20 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+93
+94         /* Step Four: Detecting Nonlinear Relationships */
+95
+96         ods select none;
+97         ods output spearmancorr=work.spearman
+98         			hoeffdingcorr=work.hoeffding;
+99
+100        proc corr data=work.train_imputed_swoe_diab spearman hoeffding;
+101        	var diabetes_bin;
+102        	with percapita_all calories_median fat_median protein_median carbohydrate_median cat_swoe;
+103        run;
+NOTE: PROCEDURE CORR used (Total process time):
+      real time           0.05 seconds
+      cpu time            0.05 seconds
+      
+
+104
+105        ods select all;
+106
+107        proc sort data=work.spearman;
+108        	by variable;
+109        run;
+NOTE: There were 6 observations read from the data set WORK.SPEARMAN.
+NOTE: The data set WORK.SPEARMAN has 6 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+110
+111        proc sort data=work.hoeffding;
+112        	by variable;
+113        run;
+NOTE: There were 6 observations read from the data set WORK.HOEFFDING.
+NOTE: The data set WORK.HOEFFDING has 6 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+114
+115        data work.correlations;
+116        	merge work.spearman(rename=(diabetes_bin=scorr pdiabetes_bin=spvalue))
+117        		  work.hoeffding(rename=(diabetes_bin=hcorr pdiabetes_bin=hpvalue));
+118        	by variable;
+119        	scorr_abs=abs(scorr);
+120        	hcorr_abs=abs(hcorr);
+121        run;
+
+NOTE: There were 6 observations read from the data set WORK.SPEARMAN.
+NOTE: There were 6 observations read from the data set WORK.HOEFFDING.
+NOTE: The data set WORK.CORRELATIONS has 6 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+122
+123        proc rank data=work.correlations out=work.correlations1 descending;
+124        	var scorr_abs hcorr_abs;
+125        	ranks ranksp rankho;
+126        run;
+
+NOTE: There were 6 observations read from the data set WORK.CORRELATIONS.
+NOTE: The data set WORK.CORRELATIONS1 has 6 observations and 9 variables.
+NOTE: PROCEDURE RANK used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+127
+128        proc sort data=work.correlations1;
+129        	by ranksp;
+130        run;
+NOTE: There were 6 observations read from the data set WORK.CORRELATIONS1.
+NOTE: The data set WORK.CORRELATIONS1 has 6 observations and 9 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+131
+132        title1 "Rank of Spearman Correlations and Hoeffding Correlations";
+133        proc print data=work.correlations1 label split='*';
+134        	var variable ranksp rankho scorr spvalue hcorr hpvalue;
+135        	label ranksp = 'Spearman rank*of variables'
+136        		  scorr = 'Spearman Correlation'
+137        		  spvalue = 'Spearman p-value'
+138        		  rankho = 'Hoeffding rank*of variables'
+139        		  hcorr = 'Hoeffding Correlation'
+140        		  hpvalue = 'Hoeffding p-value';
+141        run;
+
+NOTE: There were 6 observations read from the data set WORK.CORRELATIONS1.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+142

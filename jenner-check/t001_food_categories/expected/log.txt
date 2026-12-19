@@ -1,0 +1,586 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2          /* Stand-in input for this bundle: the repo's two import macros (Food_Data Import
+3             Macro.sas, Comsumption_Data Import Macro.sas) read folders of CSV files that
+4             live outside the repo, so their combined results are rebuilt here from a
+5             sample of the repo's own food_data/ file names and nutrient rows, plus a
+6             few countries from the repo's Health Outcomes and population files. */
+7          %let caps=.;
+8          libname capstone "&caps";
+NOTE: Libref CAPSTONE was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_3f1102db14b743a18f522aeff48b9d39
+9
+10         data capstone.combined_food_data;
+11         	length Namevar $50;
+12         	input Namevar Calories Fat Protein Carbohydrate;
+13         datalines;
+78         ;
+79         run;
+
+NOTE: The data set CAPSTONE.COMBINED_FOOD_DATA has 64 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+80
+81         data capstone.combined_consump_data;
+82         	length Country $20 Sector $100;
+83         	array secs{12} $100 _temporary_ ('Rice' 'Bread' 'Pork' 'Poultry' 'Cheese' 'Sugar'
+84         		'Beer' 'Wine' 'Spirits' 'Pasta Products' 'Beef and Veal' 'Fresh Milk');
+85         	array ctry{6} $20 _temporary_ ('Afghanistan' 'Brazil' 'India' 'Kenya' 'Vietnam' 'Bolivia');
+86         	do c=1 to 6;
+87         		do s=1 to 12;
+88         			Country=ctry{c};
+89         			Sector=secs{s};
+90         			Higher=round(40 + 7*c + 3*s, 0.1);
+91         			Middle=round(25 + 5*c + 2*s, 0.1);
+92         			Low=round(12 + 3*c + s, 0.1);
+93         			Lowest=round(5 + 2*c + s/2, 0.1);
+94         			All=round(20 + 4*c + 2*s, 0.1);
+95         			output;
+96         		end;
+97         	end;
+98         	drop c s;
+99         run;
+
+NOTE: The data set CAPSTONE.COMBINED_CONSUMP_DATA has 72 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+100
+101
+102        data capstone.food_data_cats;
+103        	set capstone.combined_food_data;
+104        	if INDEX(Namevar, 'rice')>0 then cat=1;
+105        	else if INDEX(Namevar, 'pasta')>0 then cat=5;
+106        	else if INDEX(Namevar, 'crackers')>0 then cat=4;
+107        	else if INDEX(Namevar, 'rusk')>0 then cat=4;
+108        	else if INDEX(Namevar, 'toast')>0 then cat=4;
+109        	else if INDEX(Namevar, 'biscuit')>0 then cat=4;
+110        	else if	INDEX(Namevar, 'wafer')>0 then cat=4;
+111        	else if INDEX(Namevar, 'waffle')>0 then cat=4;
+112        	else if INDEX(Namevar, 'muffin')>0 then cat=4;
+113        	else if INDEX(Namevar, 'croissant')>0 then cat=4;
+114        	else if INDEX(Namevar, 'cake')>0 then cat=4;
+115        	else if INDEX(Namevar, 'tart')>0 then cat=4;
+116        	else if INDEX(Namevar, 'pie')>0 then cat=4;
+117        	else if INDEX(Namevar, 'bread')>0 then cat=3;
+118        	else if INDEX(Namevar, 'english')>0 then cat=3;
+119        	else if INDEX(Namevar, 'bagel')>0 then cat=3;
+120        	else if INDEX(Namevar, 'butterscotch')>0 then cat=26;
+121        	else if INDEX(Namevar, 'goat')>0 then cat=8;
+122        	else if INDEX(Namevar, 'maiz')>0 then cat=2;
+123        	else if INDEX(Namevar, 'wheat')>0 then cat=2;
+124        	else if INDEX(Namevar, 'barley')>0 then cat=2;
+125        	else if INDEX(Namevar, 'oat')>0 then cat=2;
+126        	else if INDEX(Namevar, 'grain')>0 then cat=2;
+127        	else if INDEX(Namevar, 'beef')>0 then cat=6;
+128        	else if INDEX(Namevar, 'veal')>0 then cat=6;
+129        	else if INDEX(Namevar, 'pork')>0 then cat=7;
+130        	else if INDEX(Namevar, 'egg_custard')>0 then cat=16;
+131        	else if INDEX(Namevar, 'egg_raw')>0 then cat=16;
+132        	else if INDEX(Namevar, 'egg_poached')>0 then cat=16;
+133        	else if INDEX(Namevar, 'egg_pasteurized')>0 then cat=16;
+134        	else if INDEX(Namevar, 'egg_dried')>0 then cat=16;
+135        	else if INDEX(Namevar, 'egg_fresh')>0 then cat=16;
+136        	else if INDEX(Namevar, 'lamb')>0 then cat=8;
+137        	else if INDEX(Namevar, 'mutton')>0 then cat=8;
+138        	else if INDEX(Namevar, 'chicken')>0 then cat=9;
+139        	else if INDEX(Namevar, 'duck')>0 then cat=9;
+140        	else if INDEX(Namevar, 'goose')>0 then cat=9;
+141        	else if INDEX(Namevar, 'turkey')>0 then cat=9;
+142        	else if INDEX(Namevar, 'guinea')>0 then cat=9;
+143        	else if INDEX(Namevar, 'game')>0  then cat=10;
+144        	else if INDEX(Namevar, 'tea')>0 then cat=28;
+145        	else if INDEX(Namevar, 'seal')>0 then cat=10;
+146        	else if INDEX(Namevar, 'ham')>0 then cat=10;
+147        	else if INDEX(Namevar, 'bacon')>0 then cat=10;
+148        	else if INDEX(Namevar, 'spam')>0 then cat=10;
+149        	else if INDEX(Namevar, 'fish_raw')>0 then cat=11;
+150        	else if INDEX(Namevar, 'fish_dried')>0 then cat=12;
+151        	else if INDEX(Namevar, 'fish_regular_lox')>0 then cat=12;
+152        	else if INDEX(Namevar, 'fish_pickled')>0 then cat=12;
+153        	else if INDEX(Namevar, 'fish_prepared')>0 then cat=12;
+154        	else if INDEX(Namevar, 'fish_smoked')>0 then cat=12;
+155        	else if INDEX(Namevar, 'curd')>0 then cat=15;
+156        	else if INDEX(Namevar, 'cheese')>0 then cat=15;
+157        	else if	INDEX(Namevar, 'dessert')>0 then cat=14;
+158        	else if INDEX(Namevar, 'chocolate')>0 then cat=26;
+159        	else if INDEX(Namevar, 'ice_cream')>0 then cat=26;
+160        	else if INDEX(Namevar, 'toffee')>0 then cat=26;
+161        	else if INDEX(Namevar, 'gum')>0 then cat=26;
+162        	else if INDEX(Namevar, 'yogurt')>0 then cat=14;
+163        	else if INDEX(Namevar, 'cream')>0 then cat=14;
+164        	else if INDEX(Namevar, 'evaporated') then cat=14;
+165        	else if INDEX(Namevar, 'milk')>0 then cat=13;
+166        	else if INDEX(Namevar, 'butter_salted')>0 then cat=17;
+167        	else if INDEX(Namevar, 'butter_without_salt')>0 then cat=17;
+168        	else if INDEX(Namevar, 'margarine')>0  then cat=17;
+169        	else if INDEX(Namevar, 'oil')>0 then cat=18;
+170        	else if INDEX(Namevar, 'lard')>0 then cat=18;
+171        	else if INDEX(Namevar, 'melons_raw')>0 then cat=19;
+172        	else if INDEX(Namevar, 'melon_raw')>0 then cat=19;
+173        	else if INDEX(Namevar, 'strawberries_raw')>0 then cat=19;
+174        	else if INDEX(Namevar, 'blueberries_raw')>0 then cat=19;
+175        	else if INDEX(Namevar, 'blackberries_raw')>0 then cat=19;
+176        	else if INDEX(Namevar, 'figs_raw')>0 then cat=19;
+177        	else if INDEX(Namevar, 'plums_raw')>0 then cat=19;
+178        	else if INDEX(Namevar, 'bananas_raw')>0 then cat=19;
+179        	else if INDEX(Namevar, 'pears_raw')>0 then cat=19;
+180        	else if INDEX(Namevar, 'limes_raw')>0 then cat=19;
+181        	else if INDEX(Namevar, 'durian_raw')>0 then cat=19;
+182        	else if INDEX(Namevar, 'loganberries_frozen')>0 then cat=20;
+183        	else if INDEX(Namevar, 'melon_balls_frozen')>0 then cat=20;
+184        	else if INDEX(Namevar, 'blueberries_frozen')>0 then cat=20;
+185        	else if INDEX(Namevar, 'nance')>0 then cat=20;
+186        	else if INDEX(Namevar, 'persimmons')>0 then cat=20;
+187        	else if INDEX(Namevar, 'rhubarb_uncooked_frozen')>0 then cat=20;
+188        	else if INDEX(Namevar, 'beets_raw')>0 then cat=21;
+189        	else if INDEX(Namevar, 'onions_raw')>0 then cat=21;
+190        	else if INDEX(Namevar, 'broccoli_raw')>0 then cat=21;
+191        	else if INDEX(Namevar, 'kale_raw')>0 then cat=21;
+192        	else if INDEX(Namevar, 'celery_raw')>0 then cat=21;
+193        	else if INDEX(Namevar, 'spinach_raw')>0 then cat=21;
+194        	else if INDEX(Namevar, 'pumpkin_raw')>0 then cat=21;
+195        	else if INDEX(Namevar, 'cabbage_raw')>0 then cat=21;
+196        	else if INDEX(Namevar, 'eggplant_raw')>0 then cat=21;
+197        	else if INDEX(Namevar, 'asparagus_raw')>0 then cat=21;
+198        	else if INDEX(Namevar, 'peas_raw')>0 then cat=21;
+199        	else if INDEX(Namevar, 'bamboo_shoots_raw')>0 then cat=21;
+200        	else if INDEX(Namevar, 'potato')>0 then cat=22;
+201        	else if INDEX(Namevar, 'arrowroot')>0 then cat=22;
+202        	else if INDEX(Namevar, 'cassava')>0 then cat=22;
+203        	else if INDEX(Namevar, 'carrot_dehydrated')>0 then cat=23;
+204        	else if INDEX(Namevar, 'tomatoes_sundried')>0 then cat=23;
+205        	else if INDEX(Namevar, 'seaweed_dried')>0 then cat=23;
+206        	else if INDEX(Namevar, 'peppers_dried')>0 then cat=23;
+207        	else if INDEX(Namevar, 'hearts_of_palm_canned')>0 then cat=23;
+208        	else if INDEX(Namevar, 'shallots_freezedried')>0 then cat=23;
+209        	else if INDEX(Namevar, 'pickle')>0 then cat=23;
+210        	else if INDEX(Namevar, 'kale_unprepared_frozen')>0 then cat=23;
+211        	else if INDEX(Namevar, 'okra_unprepared_frozen')>0 then cat=23;
+212        	else if INDEX(Namevar, 'radishes_dried')>0 then cat=23;
+213        	else if INDEX(Namevar, 'edamame_prepared_frozen')>0 then cat=23;
+214        	else if INDEX(Namevar, 'edamame_unprepared_frozen')>0 then cat=23;
+215        	else if INDEX(Namevar, 'carrots_unprepared_frozen')>0 then cat=23;
+216        	else if INDEX(Namevar, 'turnips_unprepared_frozen')>0 then cat=23;
+217        	else if INDEX(Namevar, 'peppers_canned')>0 then cat=23;
+218        	else if INDEX(Namevar, 'asparagus_unprepared_frozen')>0 then cat=23;
+219        	else if INDEX(Namevar, 'cauliflower_unprepared_frozen')>0 then cat=23;
+220        	else if INDEX(Namevar, 'onions_unprepared_whole_frozen')>0 then cat=23;
+221        	else if INDEX(Namevar, 'jam')>0 then cat=25;
+222        	else if INDEX(Namevar, 'sugar')>0 then cat=24;
+223        	else if INDEX(Namevar, 'honey')>0 then cat=25;
+224        	else if INDEX(Namevar, 'nectar')>0 then cat=25;
+225        	else if INDEX(Namevar, 'marmalade')>0 then cat=25;
+226        	else if INDEX(Namevar, 'puree')>0 then cat=25;
+227        	else if INDEX(Namevar, 'salt')>0 then cat=27;
+228        	else if INDEX(Namevar, 'spice')>0 then cat=27;
+229        	else if INDEX(Namevar, 'parsley')>0 then cat=27;
+230        	else if INDEX(Namevar, 'chives')>0 then cat=27;
+231        	else if INDEX(Namevar, 'relish')>0 then cat=27;
+232        	else if INDEX(Namevar, 'ginger')>0 then cat=27;
+233        	else if INDEX(Namevar, 'garlic')>0 then cat=27;
+234        	else if INDEX(Namevar, 'coffee')>0 then cat=28;
+235        	else if INDEX(Namevar, 'decaffeinated')>0 then cat=28;
+236        	else if INDEX(Namevar, 'cocoa')>0 then cat=28;
+237        	else if INDEX(Namevar, 'soda')>0 then cat=29;
+238        	else if INDEX(Namevar, 'soft_dri')>0 then cat=29;
+239        	else if INDEX(Namevar, 'water')>0 then cat=29;
+240        	else if INDEX(Namevar, 'beer')>0 then cat=32;
+241        	else if INDEX(Namevar, 'wine')>0 then cat=31;
+242        	else if INDEX(Namevar, 'red_table')>0 then cat=31;
+243        	else if INDEX(Namevar, 'white_table')>0 then cat=31;
+244        	else if INDEX(Namevar, 'cabernet')>0 then cat=31;
+245        	else cat=30;
+246        run;
+
+NOTE: There were 64 observations read from the data set CAPSTONE.COMBINED_FOOD_DATA.
+NOTE: The data set CAPSTONE.FOOD_DATA_CATS has 64 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+247
+248        proc sort data=capstone.food_data_cats out=food_data_cats2;
+249        	by cat;
+250        run;
+NOTE: There were 64 observations read from the data set CAPSTONE.FOOD_DATA_CATS.
+NOTE: The data set WORK.FOOD_DATA_CATS2 has 64 observations and 6 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+251
+252        proc means data=food_data_cats2 median;
+253        	output out=capstone.food_avgs(DROP=_TYPE_ _FREQ_)
+254        		median = /autoname;
+255        	by cat;
+256        run;
+NOTE: There were 64 observations read from the data set WORK.FOOD_DATA_CATS2.
+NOTE: The data set CAPSTONE.FOOD_AVGS has 28 observations and 5 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+257
+258        data capstone.food_data_mergeable;
+259        	set capstone.food_avgs;
+260        	length sector $100;
+261        	if cat=1 then sector='Rice';
+262        	if cat=2 then sector='Other Cereals, Flour and Other Products';
+263        	if cat=3 then sector='Bread';
+264        	if cat=4 then sector='Other Bakery Products';
+265        	if cat=5 then sector='Pasta Products';
+266        	if cat=6 then sector='Beef and Veal';
+267        	if cat=7 then sector='Pork';
+268        	if cat=8 then sector='Lamb, Mutton and Goat';
+269        	if cat=9 then sector='Poultry';
+270        	if cat=10 then sector='Other Meats and Meat Preparations';
+271        	if cat=11 then sector='Fresh, Chilled or Frozen Fish and Seafood';
+272        	if cat=12 then sector='Preserved or Processed Fish and Seafood';
+273        	if cat=13 then sector='Fresh Milk';
+274        	if cat=14 then sector='Preserved Milk and Other Milk Products';
+275        	if cat=15 then sector='Cheese';
+276        	if cat=16 then sector='Eggs and Egg-Based Products';
+277        	if cat=17 then sector='Butter and Margarine';
+278        	if cat=18 then sector='Other Edible Oil and Fats';
+279        	if cat=19 then sector='Fresh or Chilled Fruit';
+280        	if cat=20 then sector='Frozen, Preserved or Processed Fruit and Fruit-bas';
+281        	if cat=21 then sector='Fresh or Chilled Vegetables Other than Potatoes';
+282        	if cat=22 then sector='Fresh or Chilled Potatoes';
+283        	if cat=23 then sector='Frozen, Preserved or Processed Vegetables and Vegetable-Based Products';
+284        	if cat=24 then sector='Sugar';
+285        	if cat=25 then sector='Jams, Marmalades and Honey';
+286        	if cat=26 then sector='Confectionery, Chocolate and Ice Cream';
+287        	if cat=27 then sector='Food Products n.e.c.';
+288        	if cat=28 then sector='Coffee, Tea and Cocoa';
+289        	if cat=29 then sector='Mineral Waters, Soft Drinks, Fruit and Vegetable Juices';
+290        	if cat=30 then sector='Spirits';
+291        	if cat=31 then sector='Wine';
+292        	if cat=32 then sector='Beer';
+293        run;
+
+NOTE: There were 28 observations read from the data set CAPSTONE.FOOD_AVGS.
+NOTE: The data set CAPSTONE.FOOD_DATA_MERGEABLE has 28 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+294
+295        data capstone.health_outcomes REPLACE;
+296        	INFILE datalines firstobs=3 dsd truncover;
+297        	LENGTH Country $40 Year 5. Causes $30 Deaths_both 8.;
+298        	INPUT Country Year Causes Deaths_both;
+299        datalines;
+350        ;
+351        run;
+
+NOTE: The data set CAPSTONE.HEALTH_OUTCOMES has 48 observations and 4 variables.
+NOTE: The data set WORK.REPLACE has 48 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+352
+353        data capstone.health_outcomes(Drop=Year) replace;
+354        	set capstone.health_outcomes;
+355        	where Year=2010;
+356        	if Country="Viet Nam" then Country="Vietnam";
+357        	if Country="Kyrgyzstan" then Country="Kyrgyz Republic";
+358        	if Country="Lao People's Democratic Republic" then Country="Lao PDR";
+359        	if Country="Côte d'Ivoire" then Country="Cote d'Ivoire";
+360        	if Country="Congo" then Country="Congo, Rep.";
+361        	if Country="Democratic Republic of the Congo" then Country="Congo, Dem. Rep.";
+362        	if Country="United Republic of Tanzania" then Country="Tanzania";
+363        	if Country="Bolivia (Plurinational State of)" then Country="Bolivia";
+364        	if Country="Egypt" then Country="Egypt, Arab Rep.";
+365        	if Country="Gambia" then Country="Gambia, The";
+366        	if Country="Republic of North Macedonia" then Country="Macedonia, FYR";
+367        	if Country="Republic of Moldova" then Country="Moldova";
+368        	if Country="Eswatini" then Country="Swaziland";
+369        	if Country="Timor-Leste" then Country="Timor Leste";
+370        	if Country="Yemen" then Country="Yemen, Rep.";
+371        run;
+
+NOTE: There were 24 observations read from the data set CAPSTONE.HEALTH_OUTCOMES.
+      WHERE Year=2010;
+NOTE: The data set CAPSTONE.HEALTH_OUTCOMES has 24 observations and 3 variables.
+NOTE: The data set WORK.REPLACE has 24 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+372
+373        proc sort data=capstone.health_outcomes out=capstone.health_outcomes;
+374        	by Country;
+375        run;
+NOTE: There were 24 observations read from the data set CAPSTONE.HEALTH_OUTCOMES.
+NOTE: The data set CAPSTONE.HEALTH_OUTCOMES has 24 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+376
+377        proc transpose data=capstone.health_outcomes out=capstone.health_outcomes (DROP=_NAME_);
+378        	ID Causes;
+379        	BY Country;
+380        run;
+NOTE: The data set CAPSTONE.HEALTH_OUTCOMES has 6 observations and 5 variables.
+NOTE: PROCEDURE TRANSPOSE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+381
+382        proc sort data=capstone.combined_consump_data out=combined_consump_data2;
+383        	by sector;
+384        run;
+NOTE: There were 72 observations read from the data set CAPSTONE.COMBINED_CONSUMP_DATA.
+NOTE: The data set WORK.COMBINED_CONSUMP_DATA2 has 72 observations and 7 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+385
+386        proc sort data=capstone.food_data_mergeable out=food_data_mergeable2;
+387        	by sector;
+388        run;
+NOTE: There were 28 observations read from the data set CAPSTONE.FOOD_DATA_MERGEABLE.
+NOTE: The data set WORK.FOOD_DATA_MERGEABLE2 has 28 observations and 6 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+389
+390        data capstone.consumpandfood_merged;
+391        	merge combined_consump_data2(in=a)
+392        		  food_data_mergeable2(in=b);
+393        	by sector;
+394        	if a;
+395        run;
+
+NOTE: There were 72 observations read from the data set WORK.COMBINED_CONSUMP_DATA2.
+NOTE: There were 28 observations read from the data set WORK.FOOD_DATA_MERGEABLE2.
+NOTE: The data set CAPSTONE.CONSUMPANDFOOD_MERGED has 72 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+396
+397        proc sort data=capstone.health_outcomes out=capstone.health_outcomes;
+398        	by Country;
+399        run;
+NOTE: There were 6 observations read from the data set CAPSTONE.HEALTH_OUTCOMES.
+NOTE: The data set CAPSTONE.HEALTH_OUTCOMES has 6 observations and 5 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+400
+401        proc sort data=capstone.consumpandfood_merged out=capstone.consumpandfood_merged2;
+402        	by Country;
+403        run;
+NOTE: There were 72 observations read from the data set CAPSTONE.CONSUMPANDFOOD_MERGED.
+NOTE: The data set CAPSTONE.CONSUMPANDFOOD_MERGED2 has 72 observations and 12 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+404
+405        data capstone.consumpfoodhealth;
+406        	merge capstone.consumpandfood_merged2(in=a)
+407        		  capstone.health_outcomes(in=b);
+408        	by Country;
+409        	if a;
+410        run;
+WARNING: Multiple lengths were specified for the BY variable Country by input data sets. This may cause unexpected results.
+
+NOTE: There were 72 observations read from the data set CAPSTONE.CONSUMPANDFOOD_MERGED2.
+NOTE: There were 6 observations read from the data set CAPSTONE.HEALTH_OUTCOMES.
+NOTE: The data set CAPSTONE.CONSUMPFOODHEALTH has 72 observations and 16 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+411
+412        /*Final Merge of population onto consumpfoodhealth */
+413
+414        data capstone.pop_by_country REPLACE;
+415        	INFILE datalines firstobs=2 dsd truncover;
+416        		LENGTH Country $20;
+417        	INPUT Country Country_Code Year_1960-Year_2016;
+418        datalines;
+426        ;
+427        run;
+NOTE: Invalid data for Country_Code in line 419 13-15.
+RULE:      ----+----1----+----2----+----3----+----4----+----5----+----6----+----7----+----8----+----9----+----0----+----1----+----2----+----3----+----4----+----5----+----6----+----7----+----8----+----9----+----0----+----1----+----2----+----3----+----4----+----5----+----6----+----7----+----8----+----9----+----0----+----1----+----2----+----3----+----4----+----5----+----6----+----7----+----8----+----9----+----0----+----1----+----2----+----3----+----4----+----5----+----6----+----7----+----8----+----9----+----0----+----1----+----2----+----3
+419        Afghanistan,AFG,8996351,9166764,9345868,9533954,9731361,9938414,10152331,10372630,10604346,10854428,11126123,11417825,11721940,12027822,12321541,12590286,12840299,13067538,13237734,13306695,13248370,13053954,12749645,12389269,12047115,11783050,11601041,11502761,11540888,11777609,12249114,12993657,13981231,15095099,16172719,17099541,17822884,18381605,18863999,19403676,20093756,20966463,21979923,23064851,24118979,25070798,25893450,26616792,27294031,28004331,28803167,29708599,30696958,31731688,32758020,33736494,34656032
+Country=Afghanistan Country_Code=. Year_1960=8996351 Year_1961=9166764 Year_1962=9345868 Year_1963=9533954
+Year_1964=9731361 Year_1965=9938414 Year_1966=10152331 Year_1967=10372630 Year_1968=10604346 Year_1969=10854428
+Year_1970=11126123 Year_1971=11417825 Year_1972=11721940 Year_1973=12027822 Year_1974=12321541 Year_1975=12590286
+Year_1976=12840299 Year_1977=13067538 Year_1978=13237734 Year_1979=13306695 Year_1980=13248370 Year_1981=13053954
+Year_1982=12749645 Year_1983=12389269 Year_1984=12047115 Year_1985=11783050 Year_1986=11601041 Year_1987=11502761
+Year_1988=11540888 Year_1989=11777609 Year_1990=12249114 Year_1991=12993657 Year_1992=13981231 Year_1993=15095099
+Year_1994=16172719 Year_1995=17099541 Year_1996=17822884 Year_1997=18381605 Year_1998=18863999 Year_1999=19403676
+Year_2000=20093756 Year_2001=20966463 Year_2002=21979923 Year_2003=23064851 Year_2004=24118979 Year_2005=25070798
+Year_2006=25893450 Year_2007=26616792 Year_2008=27294031 Year_2009=28004331 Year_2010=28803167 Year_2011=29708599
+Year_2012=30696958 Year_2013=31731688 Year_2014=32758020 Year_2015=33736494 Year_2016=34656032 _ERROR_=1 _N_=1
+NOTE: Invalid data for Country_Code in line 420 9-11.
+420        Bolivia,BOL,3693449,3764813,3838097,3913395,3990857,4070590,4152668,4237125,4324064,4413590,4505778,4600591,4698083,4798509,4902168,5009257,5119833,5233677,5350322,5469123,5589575,5711599,5835182,5959960,6085496,6211550,6337893,6464732,6592787,6723046,6856244,6992521,7131707,7273825,7418861,7566714,7717443,7870855,8026254,8182712,8339512,8496375,8653345,8810420,8967741,9125409,9283334,9441444,9599855,9758748,9918242,10078343,10239004,10400264,10562159,10724705,10887882
+Country=Bolivia Country_Code=. Year_1960=3693449 Year_1961=3764813 Year_1962=3838097 Year_1963=3913395 Year_1964=3990857
+Year_1965=4070590 Year_1966=4152668 Year_1967=4237125 Year_1968=4324064 Year_1969=4413590 Year_1970=4505778
+Year_1971=4600591 Year_1972=4698083 Year_1973=4798509 Year_1974=4902168 Year_1975=5009257 Year_1976=5119833
+Year_1977=5233677 Year_1978=5350322 Year_1979=5469123 Year_1980=5589575 Year_1981=5711599 Year_1982=5835182
+Year_1983=5959960 Year_1984=6085496 Year_1985=6211550 Year_1986=6337893 Year_1987=6464732 Year_1988=6592787
+Year_1989=6723046 Year_1990=6856244 Year_1991=6992521 Year_1992=7131707 Year_1993=7273825 Year_1994=7418861
+Year_1995=7566714 Year_1996=7717443 Year_1997=7870855 Year_1998=8026254 Year_1999=8182712 Year_2000=8339512
+Year_2001=8496375 Year_2002=8653345 Year_2003=8810420 Year_2004=8967741 Year_2005=9125409 Year_2006=9283334
+Year_2007=9441444 Year_2008=9599855 Year_2009=9758748 Year_2010=9918242 Year_2011=10078343 Year_2012=10239004
+Year_2013=10400264 Year_2014=10562159 Year_2015=10724705 Year_2016=10887882 _ERROR_=1 _N_=2
+NOTE: Invalid data for Country_Code in line 421 8-10.
+421        Brazil,BRA,72207554,74351763,76573248,78854019,81168654,83498020,85837799,88191378,90557064,92935072,95326793,97728961,100143598,102584278,105069367,107612100,110213082,112867867,115577669,118342626,121159761,124030908,126947365,129882321,132800684,135676281,138499464,141273488,144001542,146691981,149352145,151976577,154564278,157132682,159705123,162296612,164913306,167545164,170170640,172759243,175287587,177750670,180151021,182482149,184738458,186917361,189012412,191026637,192979029,194895996,196796269,198686688,200560983,202408632,204213133,205962108,207652865
+Country=Brazil Country_Code=. Year_1960=72207554 Year_1961=74351763 Year_1962=76573248 Year_1963=78854019
+Year_1964=81168654 Year_1965=83498020 Year_1966=85837799 Year_1967=88191378 Year_1968=90557064 Year_1969=92935072
+Year_1970=95326793 Year_1971=97728961 Year_1972=100143598 Year_1973=102584278 Year_1974=105069367 Year_1975=107612100
+Year_1976=110213082 Year_1977=112867867 Year_1978=115577669 Year_1979=118342626 Year_1980=121159761 Year_1981=124030908
+Year_1982=126947365 Year_1983=129882321 Year_1984=132800684 Year_1985=135676281 Year_1986=138499464 Year_1987=141273488
+Year_1988=144001542 Year_1989=146691981 Year_1990=149352145 Year_1991=151976577 Year_1992=154564278 Year_1993=157132682
+Year_1994=159705123 Year_1995=162296612 Year_1996=164913306 Year_1997=167545164 Year_1998=170170640 Year_1999=172759243
+Year_2000=175287587 Year_2001=177750670 Year_2002=180151021 Year_2003=182482149 Year_2004=184738458 Year_2005=186917361
+Year_2006=189012412 Year_2007=191026637 Year_2008=192979029 Year_2009=194895996 Year_2010=196796269 Year_2011=198686688
+Year_2012=200560983 Year_2013=202408632 Year_2014=204213133 Year_2015=205962108 Year_2016=207652865 _ERROR_=1 _N_=3
+NOTE: Invalid data for Country_Code in line 422 7-9.
+422        India,IND,449480608,458494963,467852537,477527970,487484535,497702365,508161935,518889779,529967317,541505076,553578513,566224812,579411513,593058926,607050255,621301720,635771734,650485030,665502284,680915804,696783517,713118032,729868013,746949067,764245202,781666671,799181436,816792741,834489322,852270034,870133480,888054875,906021106,924057817,942204249,960482795,978893217,997405318,1015974042,1034539214,1053050912,1071477855,1089807112,1108027848,1126135777,1144118674,1161977719,1179681239,1197146906,1214270132,1230980691,1247236029,1263065852,1278562207,1293859294,1309053980,1324171354
+Country=India Country_Code=. Year_1960=449480608 Year_1961=458494963 Year_1962=467852537 Year_1963=477527970
+Year_1964=487484535 Year_1965=497702365 Year_1966=508161935 Year_1967=518889779 Year_1968=529967317 Year_1969=541505076
+Year_1970=553578513 Year_1971=566224812 Year_1972=579411513 Year_1973=593058926 Year_1974=607050255 Year_1975=621301720
+Year_1976=635771734 Year_1977=650485030 Year_1978=665502284 Year_1979=680915804 Year_1980=696783517 Year_1981=713118032
+Year_1982=729868013 Year_1983=746949067 Year_1984=764245202 Year_1985=781666671 Year_1986=799181436 Year_1987=816792741
+Year_1988=834489322 Year_1989=852270034 Year_1990=870133480 Year_1991=888054875 Year_1992=906021106 Year_1993=924057817
+Year_1994=942204249 Year_1995=960482795 Year_1996=978893217 Year_1997=997405318 Year_1998=1015974042
+Year_1999=1034539214 Year_2000=1053050912 Year_2001=1071477855 Year_2002=1089807112 Year_2003=1108027848
+Year_2004=1126135777 Year_2005=1144118674 Year_2006=1161977719 Year_2007=1179681239 Year_2008=1197146906
+Year_2009=1214270132 Year_2010=1230980691 Year_2011=1247236029 Year_2012=1263065852 Year_2013=1278562207
+Year_2014=1293859294 Year_2015=1309053980 Year_2016=1324171354 _ERROR_=1 _N_=4
+NOTE: Invalid data for Country_Code in line 423 7-9.
+423        Kenya,KEN,8105440,8361441,8628972,8908422,9200157,9504703,9822499,10154484,10502245,10867716,11252492,11657514,12083188,12529852,12997595,13486629,13996704,14528293,15082994,15662852,16268990,16901677,17559430,18239404,18937738,19651225,20378626,21119318,21871442,22633022,23402507,24179598,24963953,25754114,26548486,27346456,28147734,28954114,29769803,30600397,31450483,32321482,33214009,34130852,35074931,36048288,37052050,38085909,39148416,40237204,41350152,42486839,43646629,44826849,46024250,47236259,48461567
+Country=Kenya Country_Code=. Year_1960=8105440 Year_1961=8361441 Year_1962=8628972 Year_1963=8908422 Year_1964=9200157
+Year_1965=9504703 Year_1966=9822499 Year_1967=10154484 Year_1968=10502245 Year_1969=10867716 Year_1970=11252492
+Year_1971=11657514 Year_1972=12083188 Year_1973=12529852 Year_1974=12997595 Year_1975=13486629 Year_1976=13996704
+Year_1977=14528293 Year_1978=15082994 Year_1979=15662852 Year_1980=16268990 Year_1981=16901677 Year_1982=17559430
+Year_1983=18239404 Year_1984=18937738 Year_1985=19651225 Year_1986=20378626 Year_1987=21119318 Year_1988=21871442
+Year_1989=22633022 Year_1990=23402507 Year_1991=24179598 Year_1992=24963953 Year_1993=25754114 Year_1994=26548486
+Year_1995=27346456 Year_1996=28147734 Year_1997=28954114 Year_1998=29769803 Year_1999=30600397 Year_2000=31450483
+Year_2001=32321482 Year_2002=33214009 Year_2003=34130852 Year_2004=35074931 Year_2005=36048288 Year_2006=37052050
+Year_2007=38085909 Year_2008=39148416 Year_2009=40237204 Year_2010=41350152 Year_2011=42486839 Year_2012=43646629
+Year_2013=44826849 Year_2014=46024250 Year_2015=47236259 Year_2016=48461567 _ERROR_=1 _N_=5
+NOTE: Invalid data for Country_Code in line 424 9-11.
+424        Vietnam,VNM,34743000,35428000,36123000,36836000,37574000,38341000,39142000,39980000,40856000,41773000,42729000,43725000,44758000,45825000,46918000,48030000,49158000,50295000,51436000,52574000,53700000,54722000,55687000,56655000,57692000,58868000,60249000,61750000,63263000,64774000,66016700,67242400,68450100,69644500,70824500,71995500,73156700,74306900,75456300,76596700,77630900,78620500,79537700,80467400,81436400,82392100,83311200,84218500,85118700,86025000,86932500,87860300,88809200,89759500,90728900,91713300,92701100
+Country=Vietnam Country_Code=. Year_1960=34743000 Year_1961=35428000 Year_1962=36123000 Year_1963=36836000
+Year_1964=37574000 Year_1965=38341000 Year_1966=39142000 Year_1967=39980000 Year_1968=40856000 Year_1969=41773000
+Year_1970=42729000 Year_1971=43725000 Year_1972=44758000 Year_1973=45825000 Year_1974=46918000 Year_1975=48030000
+Year_1976=49158000 Year_1977=50295000 Year_1978=51436000 Year_1979=52574000 Year_1980=53700000 Year_1981=54722000
+Year_1982=55687000 Year_1983=56655000 Year_1984=57692000 Year_1985=58868000 Year_1986=60249000 Year_1987=61750000
+Year_1988=63263000 Year_1989=64774000 Year_1990=66016700 Year_1991=67242400 Year_1992=68450100 Year_1993=69644500
+Year_1994=70824500 Year_1995=71995500 Year_1996=73156700 Year_1997=74306900 Year_1998=75456300 Year_1999=76596700
+Year_2000=77630900 Year_2001=78620500 Year_2002=79537700 Year_2003=80467400 Year_2004=81436400 Year_2005=82392100
+Year_2006=83311200 Year_2007=84218500 Year_2008=85118700 Year_2009=86025000 Year_2010=86932500 Year_2011=87860300
+Year_2012=88809200 Year_2013=89759500 Year_2014=90728900 Year_2015=91713300 Year_2016=92701100 _ERROR_=1 _N_=6
+
+NOTE: The data set CAPSTONE.POP_BY_COUNTRY has 6 observations and 59 variables.
+NOTE: The data set WORK.REPLACE has 6 observations and 59 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+428
+429        data capstone.pop_by_country(rename=(Year_2010=Population)) replace;
+430        	set capstone.pop_by_country;
+431        	Keep Country Year_2010;
+432        	if Country="Timor-Leste" then Country="Timor Leste";
+433        	if Country="St. Lucia" then Country="Saint Lucia";
+434        run;
+
+NOTE: There were 6 observations read from the data set CAPSTONE.POP_BY_COUNTRY.
+NOTE: The data set CAPSTONE.POP_BY_COUNTRY has 6 observations and 2 variables.
+NOTE: The data set WORK.REPLACE has 6 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+435
+436        proc sort data=capstone.pop_by_country out=capstone.pop_by_country;
+437        	by Country;
+438        run;
+NOTE: There were 6 observations read from the data set CAPSTONE.POP_BY_COUNTRY.
+NOTE: The data set CAPSTONE.POP_BY_COUNTRY has 6 observations and 2 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+439
+440        proc sort data=capstone.consumpfoodhealth out=capstone.consumpfoodhealth;
+441        	by Country;
+442        run;
+NOTE: There were 72 observations read from the data set CAPSTONE.CONSUMPFOODHEALTH.
+NOTE: The data set CAPSTONE.CONSUMPFOODHEALTH has 72 observations and 16 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+443
+444        data capstone.consumpfoodhealth;
+445        	merge capstone.consumpfoodhealth(in=a)
+446        		  capstone.pop_by_country(in=b);
+447        	by Country;
+448        	if a;
+449        run;
+
+NOTE: There were 72 observations read from the data set CAPSTONE.CONSUMPFOODHEALTH.
+NOTE: There were 6 observations read from the data set CAPSTONE.POP_BY_COUNTRY.
+NOTE: The data set CAPSTONE.CONSUMPFOODHEALTH has 72 observations and 17 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+450
+451        data capstone.consumpfoodhealth replace;
+452        	set capstone.consumpfoodhealth;
+453        	percapita_all=(all*1000000)/population;
+454        	percapita_neoplasms=malignant_neoplasms/population;
+455        	percapita_diabetes=Diabetes_mellitus/population;
+456        	percapita_cardio=Cardiovascular_diseases/population;
+457        	percapita_pulmonary=Chronic_obstructive_pulmonary/population;
+458        run;
+
+NOTE: There were 72 observations read from the data set CAPSTONE.CONSUMPFOODHEALTH.
+NOTE: The data set CAPSTONE.CONSUMPFOODHEALTH has 72 observations and 22 variables.
+NOTE: The data set WORK.REPLACE has 72 observations and 22 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
